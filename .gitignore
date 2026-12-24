@@ -1,0 +1,130 @@
+# Built application files
+*.apk
+*.aar
+*.ap_
+*.aab
+
+# Files for the ART/Dalvik VM
+*.dex
+
+# Java class files
+*.class
+
+# Generated files
+bin/
+gen/
+out/
+release/
+
+# Gradle files
+.gradle/
+/build/
+app/build/
+core/build/
+!tools/build/
+!tools/build/**
+
+# Local configuration file (sdk path, etc)
+local.properties
+keystore.properties
+*.jks
+*.keystore
+*.pepk
+
+# Android Studio / IntelliJ IDEA
+.idea/
+*.iml
+*.iws
+*.ipr
+.navigation/
+captures/
+
+# Kotlin
+.kotlin/
+.kotlin-rsp/
+
+# OS specific files
+.DS_Store
+Thumbs.db
+
+# Native C++ build files
+.cxx/
+app/.cxx/
+.externalNativeBuild/
+
+# Verification and temporary tool directories
+.verify_check/
+.vscode/
+
+# Rust / Cargo
+target/
+**/target/
+.cargo/
+
+# Scratch & Legacy analysis
+scratch/
+artifacts/
+legacy/
+
+# Editor swap and temp files
+*.swp
+*.swo
+*~
+*.tmp
+*.bak
+
+# Cloudflare Wrangler
+.wrangler/
+**/.wrangler/
+my_workers.txt
+**/my_workers.txt
+mirrly_workers.txt
+**/mirrly_workers.txt
+*workers.txt
+**/*workers.txt
+
+# Local Release APKs Cache
+ci_release_apks/
+
+# Video, audio and promo artifacts (Repository Cleanliness Rule)
+brag-output/
+brag-output*/
+*.wav
+*.mp3
+*.mp4
+*.webm
+!app/src/main/assets/wallpapers/*.mp4
+!docs/assets/**
+
+# Intermediate vector sources
+docs/svg/
+*.svg
+*.psd
+
+# Temporary Python / Jupyter analysis dumps
+*.pyc
+__pycache__/
+*.ipynb
+
+# Temporary drafts, logs, notes and build artifacts
+*.log
+*build*.log
+build_release.log
+temp_*.md
+test_*.md
+release_notes*.md
+RELEASE_NOTES*.md
+crash_*.txt
+dump_*.txt
+*.hprof
+*.jfr
+*.rej
+.env
+.env.*
+!.env.example
+.system_generated/
+
+# Agent local config & skills (Repository Cleanliness Rule)
+.agents/
+GEMINI.md
+

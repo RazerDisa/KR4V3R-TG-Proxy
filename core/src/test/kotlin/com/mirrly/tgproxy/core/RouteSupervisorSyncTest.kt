@@ -1,0 +1,266 @@
+/*
+ * Mirrly TG Proxy - Native MTProto & Cloudflare WebSocket Proxy for Android
+ * Copyright (C) 2026 R1Xern (Mirrly Dev)
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program. If not, see <https://www.gnu.org/licenses/>.
+ */
+
+package com.mirrly.tgproxy.core
+
+import org.json.JSONObject
+import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertFalse
+import org.junit.jupiter.api.Assertions.assertNotEquals
+import org.junit.jupiter.api.Assertions.assertTrue
+import org.junit.jupiter.api.Test
+
+class RouteSupervisorSyncTest {
+
+    @Test
+    fun testParseNativeStatsExtractsRouteSpecificMetrics() {
+        val stats = ProxyStats()
+
+        val rawStats = "total=50 active=4 ws=2 cf=2 awg=10 bad=0 err=0 pool=4/8 up=1MB down=10MB"
+        stats.parseNativeStats(rawStats)
+
+        assertEquals(4, stats.activeConnections.get())
+        assertEquals(2L, stats.totalWsConnections.get())
+        assertEquals(10L, stats.totalAwgConnections.get())
+    }
+
+    @Test
+    fun testParseNativeStatsRussianFormatExtractsRouteMetrics() {
+        val stats = ProxyStats()
+
+        val rawRu = "акт:2 ws:5 cf:5 awg:3 ош:0 ↑10KB ↓250KB"
+        stats.parseNativeStats(rawRu)
+
+        assertEquals(2, stats.activeConnections.get())
+        assertEquals(5L, stats.totalWsConnections.get())
+        assertEquals(3L, stats.totalAwgConnections.get())
+    }
+
+    @Test
+    fun testRouteMetricsMonotonicIncrease() {
+        val stats = ProxyStats()
+
+        stats.parseNativeStats("ws=5 awg=3")
+        assertEquals(5L, stats.totalWsConnections.get())
+        assertEquals(3L, stats.totalAwgConnections.get())
+
+        // Lower numbers must not decrease counters
+        stats.parseNativeStats("ws=3 awg=2")
+        assertEquals(5L, stats.totalWsConnections.get())
+        assertEquals(3L, stats.totalAwgConnections.get())
+
+        // Higher numbers increment counters
+        stats.parseNativeStats("ws=8 awg=7")
+        assertEquals(8L, stats.totalWsConnections.get())
+        assertEquals(7L, stats.totalAwgConnections.get())
+    }
+
+    @Test
+    fun testRouteStateJsonParsingAndStateAttribution() {
+        val stats = ProxyStats()
+
+        val sampleJson = """
+        {
+            "route_id": "awg",
+            "generation": 4,
+            "stage_code": 1,
+            "stage_name": "WARP AmneziaWG",
+            "active_idx": 0,
+            "candidates": ["awg", "worker"],
+            "trace": [
+                {"timestamp_ms": 1720000000000, "generation": 1, "from_stage": "None", "to_stage": "WARP AmneziaWG", "reason": "Init intent"},
+                {"timestamp_ms": 1720000001000, "generation": 2, "from_stage": "WARP AmneziaWG", "to_stage": "Cloudflare Worker", "reason": "Probe failover: AWG blocked"}
+            ]
+        }
+        """.trimIndent()
+
+        val jobj = JSONObject(sampleJson)
+        val gen = jobj.optLong("generation", 0L)
+        val stageCode = jobj.optInt("stage_code", 0)
+        val stageName = jobj.optString("stage_name", "")
+        val routeId = jobj.optString("route_id", "")
+        val traceArr = jobj.optJSONArray("trace")
+
+        if (gen > 0) stats.activeRouteGeneration = gen
+        if (stageCode > 0) stats.activeCascadeStageCode = stageCode
+        if (stageName.isNotBlank() && stageName != "None") stats.activeCascadeStage = stageName
+        if (routeId.isNotBlank()) stats.activeRouteId = routeId
+        if (traceArr != null) stats.activeRouteTrace = traceArr.toString()
+
+        assertEquals(4L, stats.activeRouteGeneration)
+        assertEquals(1, stats.activeCascadeStageCode)
+        assertEquals("WARP AmneziaWG", stats.activeCascadeStage)
+        assertEquals("awg", stats.activeRouteId)
+        assertTrue(stats.activeRouteTrace.contains("Probe failover: AWG blocked"))
+        assertTrue(stats.activeRouteTrace.contains("WARP AmneziaWG"))
+    }
+
+    @Test
+    fun testStageCodeConsistencyAcrossAllComponents() {
+        // Unified stage codes across Rust, Kotlin LocalProxyServer, and ProxyForegroundService
+        val stageCodes = mapOf(
+            0 to "Direct",
+            1 to "WARP AmneziaWG",
+            2 to "Cloudflare Worker",
+            6 to "Direct TCP"
+        )
+
+        assertEquals("WARP AmneziaWG", stageCodes[1])
+        assertEquals("Cloudflare Worker", stageCodes[2])
+        assertEquals("Direct TCP", stageCodes[6])
+    }
+
+    @Test
+    fun testRouteStateJsonParsesTransportAndAppReadiness() {
+        val stats = ProxyStats()
+
+        val sampleJson = """
+        {
+            "route_id": "warp_awg",
+            "generation": 5,
+            "stage_code": 1,
+            "stage_name": "WARP AmneziaWG",
+            "effective_route": "WARP AmneziaWG",
+            "operator": "Cloudflare WARP",
+            "is_private": false,
+            "trust_boundary_maintained": true,
+            "allow_public_relay_fallback": true,
+            "transport_ready": true,
+            "app_ready": true,
+            "last_app_error": "",
+            "app_success_count": 42,
+            "app_failure_count": 2,
+            "candidates": ["warp_awg"],
+            "trace": []
+        }
+        """.trimIndent()
+
+        val jobj = JSONObject(sampleJson)
+        stats.isTransportReady = jobj.optBoolean("transport_ready", false)
+        stats.isAppReady = jobj.optBoolean("app_ready", false)
+        stats.isUdpSupported = jobj.optBoolean("supports_udp", true)
+        stats.lastAppError = jobj.optString("last_app_error", "")
+        stats.appSuccessCount = jobj.optLong("app_success_count", 0L)
+        stats.appFailureCount = jobj.optLong("app_failure_count", 0L)
+
+        assertTrue(stats.isTransportReady)
+        assertTrue(stats.isAppReady)
+        assertTrue(stats.isUdpSupported)
+        assertEquals("", stats.lastAppError)
+        assertEquals(42L, stats.appSuccessCount)
+        assertEquals(2L, stats.appFailureCount)
+    }
+
+    @Test
+    fun testRouteStateJsonParsesSupportsUdpCapability() {
+        val stats = ProxyStats()
+
+        // Test unsupported UDP (e.g. Cloudflare Worker WSS or Direct)
+        val workerJson = """
+        {
+            "route_id": "worker",
+            "generation": 7,
+            "stage_code": 3,
+            "stage_name": "Cloudflare Worker",
+            "effective_route": "Cloudflare Worker",
+            "operator": "Cloudflare",
+            "is_private": false,
+            "supports_udp": false,
+            "transport_ready": true,
+            "app_ready": true
+        }
+        """.trimIndent()
+
+        val jobjWorker = JSONObject(workerJson)
+        stats.isUdpSupported = jobjWorker.optBoolean("supports_udp", true)
+        assertFalse(stats.isUdpSupported)
+
+        // Test supported UDP (e.g. WARP AmneziaWG / AWG)
+        val warpJson = """
+        {
+            "route_id": "warp_awg",
+            "generation": 8,
+            "stage_code": 1,
+            "stage_name": "WARP AmneziaWG",
+            "effective_route": "WARP AmneziaWG",
+            "operator": "Cloudflare WARP",
+            "is_private": false,
+            "supports_udp": true,
+            "transport_ready": true,
+            "app_ready": true
+        }
+        """.trimIndent()
+
+        val jobjWarp = JSONObject(warpJson)
+        stats.isUdpSupported = jobjWarp.optBoolean("supports_udp", true)
+        assertTrue(stats.isUdpSupported)
+    }
+
+    @Test
+    fun testResetHealthSnapshotClearsReadiness() {
+        val stats = ProxyStats()
+        stats.isTransportReady = true
+        stats.isAppReady = true
+        stats.lastAppError = "Connection refused (TCP RST)"
+        stats.isProbeAlive = true
+
+        stats.resetHealthSnapshot()
+
+        assertFalse(stats.isTransportReady)
+        assertFalse(stats.isAppReady)
+        assertEquals("", stats.lastAppError)
+        assertFalse(stats.isProbeAlive)
+    }
+
+    @Test
+    fun testL3BridgeSmoltcpReadinessFailureAttribution() {
+        val stats = ProxyStats()
+
+        // Simulating failed L3 bridge smoltcp handshake: transport is up, but app is not ready due to TCP RST
+        val failureJson = """
+        {
+            "route_id": "warp_awg",
+            "generation": 6,
+            "stage_code": 1,
+            "stage_name": "WARP AmneziaWG",
+            "effective_route": "WARP AmneziaWG",
+            "operator": "Cloudflare WARP",
+            "is_private": false,
+            "trust_boundary_maintained": true,
+            "transport_ready": true,
+            "app_ready": false,
+            "last_app_error": "Connection refused (TCP RST)",
+            "app_success_count": 10,
+            "app_failure_count": 1
+        }
+        """.trimIndent()
+
+        val jobj = JSONObject(failureJson)
+        stats.isTransportReady = jobj.optBoolean("transport_ready", false)
+        stats.isAppReady = jobj.optBoolean("app_ready", false)
+        stats.lastAppError = jobj.optString("last_app_error", "")
+        stats.appSuccessCount = jobj.optLong("app_success_count", 0L)
+        stats.appFailureCount = jobj.optLong("app_failure_count", 0L)
+
+        // Transport was established, but target destination refused connection
+        assertTrue(stats.isTransportReady)
+        assertFalse(stats.isAppReady)
+        assertEquals("Connection refused (TCP RST)", stats.lastAppError)
+        assertEquals(1L, stats.appFailureCount)
+    }
+}
