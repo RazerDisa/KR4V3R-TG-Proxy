@@ -82,7 +82,7 @@ jobs:
               *permissioncontroller*GrantPermissionsActivity*)
                 adb shell input keyevent BACK
                 ;;
-              *dev.kr4v3r.tgproxy/*) break ;;
+              *dev.kr4v3r.tgproxy/*|*"Pop-Up Window"*) break ;;
             esac
           done
           sleep 6
@@ -94,7 +94,8 @@ jobs:
           test -s first-launch.png
           grep -E '(mResumedActivity|topResumedActivity).*dev.kr4v3r.tgproxy' activities.txt
           adb shell dumpsys window > windows.txt
-          grep -E 'mCurrentFocus=.*dev.kr4v3r.tgproxy/' windows.txt
+          grep -E 'mFocusedApp=.*dev\.kr4v3r\.tgproxy/' windows.txt
+          grep -E 'mCurrentFocus=.*(dev\.kr4v3r\.tgproxy/|Pop-Up Window)' windows.txt
       - uses: actions/upload-artifact@v4
         if: always()
         with:
