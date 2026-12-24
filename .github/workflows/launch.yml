@@ -69,11 +69,23 @@ jobs:
           adb install KR4V3R-TG-Proxy-universal.apk
           adb logcat -c
           adb shell am start -W -n dev.kr4v3r.tgproxy/com.mirrly.tgproxy.ui.MainActivity
-          sleep 15
-          if adb shell dumpsys window | grep 'mCurrentFocus=' | grep -q 'permissioncontroller'; then
-            adb shell input keyevent BACK
-          fi
-          sleep 10
+          # Interact only with system dialogs on this disposable AVD.
+          # Leave all application disclosures and setup choices untouched.
+          for attempt in {1..12}; do
+            sleep 4
+            focus=$(adb shell dumpsys window | grep 'mCurrentFocus=' | head -n1 || true)
+            echo "$focus"
+            case "$focus" in
+              *"Application Not Responding: com.android.launcher3"*)
+                adb shell am force-stop com.android.launcher3
+                ;;
+              *permissioncontroller*GrantPermissionsActivity*)
+                adb shell input keyevent BACK
+                ;;
+              *dev.kr4v3r.tgproxy/*) break ;;
+            esac
+          done
+          sleep 6
           adb shell pidof dev.kr4v3r.tgproxy || { adb logcat -b crash -d; exit 1; }
           adb shell dumpsys activity activities > activities.txt
           grep -m1 'mResumedActivity\|topResumedActivity' activities.txt || true
