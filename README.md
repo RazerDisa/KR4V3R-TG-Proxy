@@ -1,9 +1,43 @@
 # KR4V3R TG Proxy
 
-Android-приложение с оформлением «Затмение». В разработке.
+<img src="app/src/main/res/drawable-nodpi/kr_eclipse.png" width="128" alt="Затмение">
+
+Android-клиент для MTProto, SOCKS5 и системного VPN. Оформление «Затмение» с круглой кнопкой запуска и красной подсветкой. Минимальная версия системы — Android 8.0. Идентификатор приложения — `dev.kr4v3r.tgproxy`.
+
+## Тестовая установка
+
+1. Откройте [сборки Android](https://github.com/RazerDisa/KR4V3R-TG-Proxy/actions/workflows/android.yml) и выберите нужный запуск.
+2. В разделе **Artifacts** скачайте **KR4V3R-universal** или **KR4V3R-ARM64** для 64-разрядного телефона ARM. Для скачивания архива через GitHub потребуется вход в аккаунт.
+3. Извлеките APK из ZIP. Установите только один вариант. Суммы SHA-256 находятся в журнале шага проверки APK и в архиве остальных архитектур.
+
+Сборки Actions используют временную отладочную подпись. При смене ключа Android отклоняет обновление поверх старого пакета. Для постоянных выпусков используйте собственный стабильный ключ и увеличивайте `versionCode`. Храните ключ и пароли вне репозитория.
+
+[Сборка интерфейса «Затмение» и журнал проверок](https://github.com/RazerDisa/KR4V3R-TG-Proxy/actions/runs/51531533290) · [Исходники этой сборки](https://github.com/RazerDisa/KR4V3R-TG-Proxy/tree/e37030fa1335fff2ea929acec5016320ec41a23c)
+
+## Управление
+
+- На главной выберите протокол и нажмите на затмение. Для привязки запущенного локального прокси нажмите «Открыть Telegram» и подтвердите выбор в Telegram.
+- В режиме VPN используется системный запрос Android. Локальный прокси и VPN действуют по-разному.
+- Меню вверху открывает историю, таймер, управление воркерами, диагностику, тест скорости и другие инструменты.
+- В настройках доступны разделы сети, VPN и DNS, автопилота, оформления и системы. Для расширенных настроек автопилота нажмите на название строки.
+- Прямой обмен командами с MirrlyGram ограничен отдельным разрешением с проверкой подписи. Совместимость с оригинальной сборкой MirrlyGram не подтверждена.
+- Проверка обновлений использует [выпуски KR4V3R](https://github.com/RazerDisa/KR4V3R-TG-Proxy/releases). Тестовые архивы Actions в этот список не попадают.
+
+## Сборка из кода
+
+Подготовьте JDK 17, Android SDK Platform 36 и Build Tools 36.0.0. Нативные библиотеки для четырёх архитектур уже включены в исходную базу. Для контрактных тестов поместите [mirrlyengine](https://github.com/MirrlyDev/mirrlyengine) рядом с папкой проекта.
+
+```sh
+./gradlew :app:assembleDebug
+./gradlew :core:test :app:testDebugUnitTest
+```
+
+APK появятся в `app/build/outputs/apk/debug/`. Процесс проверки описан в [android.yml](.github/workflows/android.yml). Для локальной релизной сборки с собственной подписью предусмотрены [образец настроек](keystore.properties.example) и задача `:app:assembleRelease`.
+
+## Авторы и лицензия
 
 Данный продукт является сторонним форком на основе исходного кода Mirrly TG Proxy. Оригинальный проект: R1Xern (Mirrly Dev).
 
-- [Исходный проект](https://github.com/MirrlyDev/Mirrly-TG-Proxy)
-- [Базовая версия 2.1.8](https://github.com/MirrlyDev/Mirrly-TG-Proxy/tree/91748ef97848e498aa80760e025541bdd4dc9f54)
-- [GNU GPL v3](https://github.com/MirrlyDev/Mirrly-TG-Proxy/blob/91748ef97848e498aa80760e025541bdd4dc9f54/LICENSE) и [условия автора](https://github.com/MirrlyDev/Mirrly-TG-Proxy/blob/91748ef97848e498aa80760e025541bdd4dc9f54/TERMS_OF_USE.md)
+[Исходная версия 2.1.8](https://github.com/MirrlyDev/Mirrly-TG-Proxy/tree/91748ef97848e498aa80760e025541bdd4dc9f54) · [Документация оригинала](README.upstream.md) · [GNU GPL v3](LICENSE) · [Условия автора](TERMS_OF_USE.md).
+
+24 декабря 2026 года в KR4V3R изменены оформление, навигация, идентификатор пакета, разрешение для обмена командами, адреса обновлений и процесс сборки. Исходные уведомления об авторстве сохранены.
