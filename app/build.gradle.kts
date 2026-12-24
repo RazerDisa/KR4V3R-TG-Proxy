@@ -174,7 +174,7 @@ android {
         outputs.all {
             val output = this as? com.android.build.gradle.internal.api.BaseVariantOutputImpl
             val abi = output?.getFilter("ABI") ?: "universal"
-            output?.outputFileName = "KR4V3R-TG-Proxy-$vName-$vCode-$abi.apk"
+            output?.outputFileName = "KR4V3R-TG-Proxy-$vName+$vCode-$abi.apk"
         }
     }
 }

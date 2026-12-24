@@ -91,32 +91,32 @@ fun UpdateScreen(
         val code = com.mirrly.tgproxy.BuildConfig.VERSION_CODE
         listOf(
             ReleaseApkAsset(
-                name = "MTGP-$ver+$code-arm64-v8a.apk",
-                downloadUrl = "https://github.com/MirrlyDev/Mirrly-TG-Proxy/releases/download/v$ver/MTGP-$ver%2B$code-arm64-v8a.apk",
+                name = "KR4V3R-TG-Proxy-$ver+$code-arm64-v8a.apk",
+                downloadUrl = "https://github.com/RazerDisa/KR4V3R-TG-Proxy/releases/download/v$ver/KR4V3R-TG-Proxy-$ver%2B$code-arm64-v8a.apk",
                 sizeBytes = 0L,
                 apkType = ApkType.ARM64
             ),
             ReleaseApkAsset(
-                name = "MTGP-$ver+$code-universal.apk",
-                downloadUrl = "https://github.com/MirrlyDev/Mirrly-TG-Proxy/releases/download/v$ver/MTGP-$ver%2B$code-universal.apk",
+                name = "KR4V3R-TG-Proxy-$ver+$code-universal.apk",
+                downloadUrl = "https://github.com/RazerDisa/KR4V3R-TG-Proxy/releases/download/v$ver/KR4V3R-TG-Proxy-$ver%2B$code-universal.apk",
                 sizeBytes = 0L,
                 apkType = ApkType.UNIVERSAL
             ),
             ReleaseApkAsset(
-                name = "MTGP-$ver+$code-armeabi-v7a.apk",
-                downloadUrl = "https://github.com/MirrlyDev/Mirrly-TG-Proxy/releases/download/v$ver/MTGP-$ver%2B$code-armeabi-v7a.apk",
+                name = "KR4V3R-TG-Proxy-$ver+$code-armeabi-v7a.apk",
+                downloadUrl = "https://github.com/RazerDisa/KR4V3R-TG-Proxy/releases/download/v$ver/KR4V3R-TG-Proxy-$ver%2B$code-armeabi-v7a.apk",
                 sizeBytes = 0L,
                 apkType = ApkType.ARM_V7
             ),
             ReleaseApkAsset(
-                name = "MTGP-$ver+$code-x86_64.apk",
-                downloadUrl = "https://github.com/MirrlyDev/Mirrly-TG-Proxy/releases/download/v$ver/MTGP-$ver%2B$code-x86_64.apk",
+                name = "KR4V3R-TG-Proxy-$ver+$code-x86_64.apk",
+                downloadUrl = "https://github.com/RazerDisa/KR4V3R-TG-Proxy/releases/download/v$ver/KR4V3R-TG-Proxy-$ver%2B$code-x86_64.apk",
                 sizeBytes = 0L,
                 apkType = ApkType.X86_64
             ),
             ReleaseApkAsset(
-                name = "MTGP-$ver+$code-x86.apk",
-                downloadUrl = "https://github.com/MirrlyDev/Mirrly-TG-Proxy/releases/download/v$ver/MTGP-$ver%2B$code-x86.apk",
+                name = "KR4V3R-TG-Proxy-$ver+$code-x86.apk",
+                downloadUrl = "https://github.com/RazerDisa/KR4V3R-TG-Proxy/releases/download/v$ver/KR4V3R-TG-Proxy-$ver%2B$code-x86.apk",
                 sizeBytes = 0L,
                 apkType = ApkType.X86
             )
@@ -230,7 +230,7 @@ fun UpdateScreen(
                     }
                 }
             } else {
-                pendingRedirectUrl = activeReleaseInfo?.htmlUrl ?: "https://github.com/MirrlyDev/Mirrly-TG-Proxy/releases"
+                pendingRedirectUrl = activeReleaseInfo?.htmlUrl ?: "https://github.com/RazerDisa/KR4V3R-TG-Proxy/releases"
             }
         }
     }
@@ -794,7 +794,7 @@ fun UpdateScreen(
                                             val url = selectedAssetUrl
                                                 ?: activeReleaseInfo?.downloadUrl
                                                 ?: activeReleaseInfo?.htmlUrl
-                                                ?: "https://github.com/MirrlyDev/Mirrly-TG-Proxy/releases/latest"
+                                                ?: "https://github.com/RazerDisa/KR4V3R-TG-Proxy/releases/latest"
                                             pendingRedirectUrl = url
                                         },
                                         modifier = Modifier
@@ -1025,7 +1025,7 @@ fun UpdateScreen(
                                     Button(
                                         onClick = {
                                             haptic.performHapticFeedback(HapticFeedbackType.LongPress)
-                                            pendingRedirectUrl = activeReleaseInfo?.htmlUrl ?: "https://github.com/MirrlyDev/Mirrly-TG-Proxy/releases"
+                                            pendingRedirectUrl = activeReleaseInfo?.htmlUrl ?: "https://github.com/RazerDisa/KR4V3R-TG-Proxy/releases"
                                         },
                                         colors = ButtonDefaults.buttonColors(
                                             containerColor = Color.Transparent,
@@ -1359,7 +1359,7 @@ fun UpdateScreen(
                 actions = {
                     IconButton(onClick = {
                         haptic.performHapticFeedback(HapticFeedbackType.LongPress)
-                        pendingRedirectUrl = activeReleaseInfo?.htmlUrl ?: "https://github.com/MirrlyDev/Mirrly-TG-Proxy/releases"
+                        pendingRedirectUrl = activeReleaseInfo?.htmlUrl ?: "https://github.com/RazerDisa/KR4V3R-TG-Proxy/releases"
                     }) {
                         MirrlyIcon(
                             id = R.drawable.ic_github,
