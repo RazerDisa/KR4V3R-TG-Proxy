@@ -58,6 +58,8 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInRoot
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -704,6 +706,9 @@ fun HomeScreen(
 
     Box(modifier = Modifier.fillMaxSize()) {
     Scaffold(
+        bottomBar = {
+            EclipseNavigation(onOpenLogs, onOpenSettings, { showUplinkStateDialog = true })
+        },
         topBar = {
             Column(
                 horizontalAlignment = Alignment.CenterHorizontally,
@@ -734,225 +739,22 @@ fun HomeScreen(
                     )
                 }
 
-                // =========================================================================
-                // LEVEL 1: Top row (~38-40 dp, verticalAlignment = CenterVertically)
-                // =========================================================================
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(38.dp),
-                    contentAlignment = Alignment.Center
-                ) {
-                    // Navigation Icons (Left) - Logs, History, SleepTimer
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(1.dp),
-                        modifier = Modifier.align(Alignment.CenterStart)
-                    ) {
-                        // 1. Logs (Diagnostics)
-                        IconButton(
-                            onClick = {
-                                haptic.performHapticFeedback(HapticFeedbackType.LongPress)
-                                onOpenLogs()
-                            },
-                            modifier = Modifier.size(36.dp)
-                        ) {
-                            MirrlyIcon(
-                                id = R.drawable.ic_logs,
-                                contentDescription = stringResource(R.string.content_desc_logs),
-                                tint = TextWhite,
-                                modifier = Modifier.size(19.dp)
-                            )
-                        }
-
-                        // 2. Session History (Statistics sessions)
-                        IconButton(
-                            onClick = {
-                                haptic.performHapticFeedback(HapticFeedbackType.LongPress)
-                                onOpenHistory()
-                            },
-                            modifier = Modifier.size(36.dp)
-                        ) {
-                            MirrlyIcon(
-                                id = R.drawable.ic_history,
-                                contentDescription = stringResource(R.string.content_desc_session_history),
-                                tint = TextWhite,
-                                modifier = Modifier.size(19.dp)
-                            )
-                        }
-
-                        // 3. Sleep Timer (Management time note)
-                        IconButton(
-                            onClick = {
-                                haptic.performHapticFeedback(HapticFeedbackType.LongPress)
-                                showSleepTimerDialog = true
-                            },
-                            modifier = Modifier.size(36.dp)
-                        ) {
-                            Box(contentAlignment = Alignment.TopEnd) {
-                                MirrlyIcon(
-                                    id = R.drawable.ic_timer,
-                                    contentDescription = stringResource(R.string.content_desc_sleep_timer),
-                                    tint = if (timerState.isActive) protoColors.primary else TextWhite,
-                                    modifier = Modifier.size(19.dp)
-                                )
-                                if (timerState.isActive) {
-                                    Box(
-                                        modifier = Modifier
-                                            .size(6.dp)
-                                            .clip(CircleShape)
-                                            .background(protoColors.primary)
-                                    )
-                                }
-                            }
-                        }
-                    }
-
-                    // Strictly by center: title «Mirrly» + subtle cyber version badge
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(6.dp),
-                        modifier = Modifier.align(Alignment.Center)
-                    ) {
-                        Text(
-                            text = "Mirrly",
-                            color = TextWhite,
-                            fontSize = 15.sp,
-                            fontWeight = FontWeight.Black,
-                            letterSpacing = 0.6.sp,
-                            textAlign = TextAlign.Center
-                        )
-                        HomeScreenVersionBadge(
-                            version = BuildConfig.VERSION_NAME,
-                            accentColor = protoColors.primary,
-                            hasUpdate = (updateInfo?.isUpdateAvailable == true) && (updateInfo?.isIgnored != true),
-                            onClick = onOpenUpdate
-                        )
-                    }
-
-                    // Actions (Right) - AI Chat, Update, Settings
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(1.dp),
-                        modifier = Modifier.align(Alignment.CenterEnd)
-                    ) {
-                        // 0. Cyber Snake (Autonomous AI Neural Engine & VFX)
-                        IconButton(
-                            onClick = {
-                                haptic.performHapticFeedback(HapticFeedbackType.LongPress)
-                                onOpenSnake()
-                            },
-                            modifier = Modifier.size(36.dp)
-                        ) {
-                            Canvas(modifier = Modifier.size(18.dp)) {
-                                val dotRadius = 1.35.dp.toPx()
-                                val centerY = size.height / 2f
-                                // 3 snake body dots with primary protocol gradient
-                                drawCircle(
-                                    color = protoColors.primary.copy(alpha = 0.45f),
-                                    radius = dotRadius,
-                                    center = Offset(size.width * 0.16f, centerY)
-                                )
-                                drawCircle(
-                                    color = protoColors.primary.copy(alpha = 0.8f),
-                                    radius = dotRadius * 1.15f,
-                                    center = Offset(size.width * 0.38f, centerY)
-                                )
-                                drawCircle(
-                                    color = TextWhite, // Head core
-                                    radius = dotRadius * 1.3f,
-                                    center = Offset(size.width * 0.60f, centerY)
-                                )
-                                // 1 quantum food dot ahead
-                                drawCircle(
-                                    color = Color(0xFFFFB703),
-                                    radius = dotRadius * 1.25f,
-                                    center = Offset(size.width * 0.86f, centerY)
-                                )
-                            }
-                        }
-
-                        // 1. AI Chat (Gemini Neural Network)
-                        IconButton(
-                            onClick = {
-                                haptic.performHapticFeedback(HapticFeedbackType.LongPress)
-                                onOpenAiChat()
-                            },
-                            modifier = Modifier.size(36.dp)
-                        ) {
-                            MirrlyIcon(
-                                id = R.drawable.ic_ai_chat,
-                                contentDescription = stringResource(R.string.content_desc_ai_chat),
-                                tint = TextWhite,
-                                modifier = Modifier.size(19.dp)
-                            )
-                        }
-
-                        // 2. Update Center (note note)
-                        val hasUpdate = (updateInfo?.isUpdateAvailable == true) && (updateInfo?.isIgnored != true)
-                        IconButton(
-                            onClick = {
-                                haptic.performHapticFeedback(HapticFeedbackType.LongPress)
-                                onOpenUpdate()
-                            },
-                            modifier = Modifier.size(36.dp)
-                        ) {
-                            Box(contentAlignment = Alignment.TopEnd) {
-                                MirrlyIcon(
-                                    id = R.drawable.ic_refresh,
-                                    contentDescription = stringResource(R.string.content_desc_updates),
-                                    tint = if (hasUpdate) Color(0xFFFFB703) else TextWhite,
-                                    modifier = Modifier.size(19.dp)
-                                )
-                                if (hasUpdate) {
-                                    Box(
-                                        modifier = Modifier
-                                            .size(6.5.dp)
-                                            .clip(CircleShape)
-                                            .background(Color(0xFFFFB703))
-                                    )
-                                }
-                            }
-                        }
-
-                        // 6. Settings (note)
-                        IconButton(
-                            onClick = {
-                                haptic.performHapticFeedback(HapticFeedbackType.LongPress)
-                                onOpenSettings()
-                            },
-                            modifier = Modifier.size(36.dp)
-                        ) {
-                            MirrlyIcon(
-                                id = R.drawable.ic_settings,
-                                contentDescription = stringResource(R.string.action_settings),
-                                tint = TextWhite,
-                                modifier = Modifier.size(19.dp)
-                            )
-                        }
-                    }
-                }
-
-                Spacer(modifier = Modifier.height(2.dp))
-
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)
-                ) {
-                    TelegramChannelCapsuleButton(
-                        onClick = onOpenTelegramChannel
-                    )
-                    MirrlyAppsCapsuleButton(
-                        accentColor = protoColors.primary,
-                        onClick = { showEcosystemSheet = true }
-                    )
-                }
-
-                Spacer(modifier = Modifier.height(3.dp))
-
-                // =========================================================================
-                // LEVEL 2: note note note (note MTProto | SOCKS5 | VPN + note)
-                // =========================================================================
+                EclipseHeader(
+                    items = listOf(
+                        R.string.action_settings to onOpenSettings,
+                        R.string.content_desc_session_history to onOpenHistory,
+                        R.string.content_desc_sleep_timer to { showSleepTimerDialog = true },
+                        R.string.wm_title to { onOpenWorkerManager(if (activeTab == HomeScreenTab.SOCKS5) com.mirrly.tgproxy.core.ProxyMode.SOCKS5 else com.mirrly.tgproxy.core.ProxyMode.MTPROTO) },
+                        R.string.autopilot_param_diagnosis to onOpenDiagnostics,
+                        R.string.nd_speedtest_title to onOpenSpeedTest,
+                        R.string.content_desc_ai_chat to onOpenAiChat,
+                        R.string.content_desc_updates to onOpenUpdate,
+                        R.string.snake_title to onOpenSnake,
+                        R.string.about_link_tg_title to onOpenTelegramChannel,
+                        R.string.ecosystem_title to { showEcosystemSheet = true }
+                    ),
+                    hasUpdate = updateInfo?.isUpdateAvailable == true && updateInfo?.isIgnored != true
+                )
                 ProtocolSwitcherHeader(
                     currentTab = displayTab,
                     onSelectTab = { newTab ->
@@ -1047,7 +849,7 @@ fun HomeScreen(
                 else -> 215.dp
             }
             val ringSize = baseRingSize * orbitalSpheresScale
-            val powerIconSize = ringSize * (175f / 220f)
+            val powerIconSize = ringSize
 
             val testBanner = context.findActivity<MainActivity>()?.testBannerState?.value
             var showDonationBanner by remember(testBanner) {
@@ -1286,6 +1088,12 @@ fun HomeScreen(
                     }
                 }
 
+                val eclipseStatus = stringResource(when(pageCurrentState) {
+                    ProxyUiState.CONNECTED -> R.string.tile_subtitle_connected
+                    ProxyUiState.CONNECTING -> R.string.tile_subtitle_connecting
+                    ProxyUiState.DISCONNECTING -> R.string.status_disconnecting
+                    ProxyUiState.DISCONNECTED -> R.string.tile_subtitle_disconnected
+                })
                 val isPageUplinkNoticeShowing = (!pageIsVpn && isPageUplinkNoticeVisible && pageShouldShowUplinkNotice)
                 val pageButtonInertiaOffsetY by animateDpAsState(
                     targetValue = if (isPageUplinkNoticeShowing) (-4).dp else 0.dp,
@@ -1313,6 +1121,7 @@ fun HomeScreen(
                     Box(
                         modifier = Modifier
                             .size(ringSize)
+                            .semantics { contentDescription = eclipseStatus }
                             .graphicsLayer {
                                 val s = pageSpringScaleState.value
                                 val isVisiblePage = page == pagerState.currentPage
@@ -1616,6 +1425,15 @@ fun HomeScreen(
                             }
                         }
 
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            if (pageCurrentState == ProxyUiState.CONNECTED) {
+                                Box(Modifier.size(11.dp).background(Color(0xFF61EB77), CircleShape))
+                                Spacer(Modifier.width(10.dp))
+                            }
+                            Text(eclipseStatus, color=TextWhite, fontSize=if(isCompactHeight) 20.sp else 25.sp,
+                                fontWeight=FontWeight.Bold,maxLines=1)
+                        }
+                        if (pageCurrentState != ProxyUiState.DISCONNECTED || timerState.isActive)
                         // Unified Central Time & Sleep Timer Capsule (Cyber aesthetic)
                         Row(
                             verticalAlignment = Alignment.CenterVertically,
@@ -1695,7 +1513,21 @@ fun HomeScreen(
                         Spacer(modifier = Modifier.height(if (isCompactHeight) 6.dp else 10.dp))
 
                         // ─── UNIFIED NETWORK DASHBOARD WIDGET (SPEEDS + SQI ORB + WSPOOL GRAPH) ───
-                        UnifiedNetworkDashboardWidget(
+                        if (pageCurrentState == ProxyUiState.DISCONNECTED) {
+                            Surface(
+                                onClick = { if(autoPilotEnabled) onOpenAutopilot() else showUplinkSwitcherSheet = true },
+                                modifier=Modifier.fillMaxWidth(),color=AmoledSurfaceLow,
+                                shape=RoundedCornerShape(12.dp),border=BorderStroke(1.dp,AmoledBorder)
+                            ) {
+                                Row(Modifier.padding(horizontal=14.dp,vertical=12.dp),verticalAlignment=Alignment.CenterVertically) {
+                                    MirrlyIcon(id=R.drawable.ic_dalink_chain,contentDescription=null,tint=MtprotoAccent)
+                                    Text(stringResource(R.string.kr_route),Modifier.weight(1f).padding(start=10.dp),color=TextWhite)
+                                    val worker = if (pageIsSocks5) socks5UplinkMode != 1 else useWorkerMtproto
+                                    Text(if(autoPilotEnabled) stringResource(R.string.preset_auto) else if(worker) "Worker" else "Flowseal",color=TextMuted)
+                                    MirrlyIcon(id=R.drawable.ic_chevron_right,contentDescription=null,modifier=Modifier.size(16.dp),tint=TextWhite)
+                                }
+                            }
+                        } else UnifiedNetworkDashboardWidget(
                             telemetryState = telemetryState,
                             currentState = pageCurrentState,
                             isSocks5 = pageIsSocks5,
@@ -1723,6 +1555,7 @@ fun HomeScreen(
                             horizontalArrangement = Arrangement.spacedBy(10.dp)
                         ) {
                             // Left Action: Copy Link
+                            if (pageCurrentState == ProxyUiState.CONNECTED)
                             Surface(
                                 onClick = {
                                     if (pageCurrentState != ProxyUiState.CONNECTED) {
@@ -1739,7 +1572,7 @@ fun HomeScreen(
                                     }
                                 },
                                 modifier = Modifier
-                                    .weight(1f)
+                                    .width(50.dp)
                                     .height(44.dp)
                                     .springPress(),
                                 shape = RoundedCornerShape(12.dp),
@@ -1759,15 +1592,6 @@ fun HomeScreen(
                                         contentDescription = stringResource(R.string.action_copy),
                                         tint = if (pageCurrentState == ProxyUiState.CONNECTED) TextWhite else TextMuted.copy(alpha = 0.5f),
                                         modifier = Modifier.size(16.dp)
-                                    )
-                                    Spacer(modifier = Modifier.width(6.dp))
-                                    Text(
-                                        stringResource(R.string.action_copy),
-                                        color = if (pageCurrentState == ProxyUiState.CONNECTED) TextWhite else TextMuted.copy(alpha = 0.5f),
-                                        fontWeight = FontWeight.SemiBold,
-                                        fontSize = 13.sp,
-                                        maxLines = 1,
-                                        overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis
                                     )
                                 }
                             }
@@ -1789,7 +1613,7 @@ fun HomeScreen(
                                     .height(44.dp)
                                     .springPress(),
                                 shape = RoundedCornerShape(12.dp),
-                                color = if (pageCurrentState == ProxyUiState.CONNECTED) pageTabColors.primary.copy(alpha = 0.12f) else Color.Transparent,
+                                color = if (pageCurrentState == ProxyUiState.CONNECTED) Color(0xFFB20013) else AmoledSurfaceHigh,
                                 border = BorderStroke(
                                     1.dp,
                                     if (pageCurrentState == ProxyUiState.CONNECTED) pageTabColors.primary.copy(alpha = 0.70f) else AmoledBorder
@@ -1803,13 +1627,13 @@ fun HomeScreen(
                                     MirrlyIcon(
                                         id = R.drawable.ic_send,
                                         contentDescription = stringResource(R.string.action_to_telegram),
-                                        tint = if (pageCurrentState == ProxyUiState.CONNECTED) pageTabColors.primary else TextMuted.copy(alpha = 0.5f),
+                                        tint = TextWhite,
                                         modifier = Modifier.size(16.dp)
                                     )
                                     Spacer(modifier = Modifier.width(6.dp))
                                     Text(
                                         stringResource(R.string.action_to_telegram),
-                                        color = if (pageCurrentState == ProxyUiState.CONNECTED) TextWhite else TextMuted.copy(alpha = 0.5f),
+                                        color = TextWhite,
                                         fontWeight = FontWeight.Bold,
                                         fontSize = 13.sp,
                                         maxLines = 1,
@@ -4026,7 +3850,7 @@ fun ProtocolSwitcherHeader(
     val density = LocalDensity.current
 
     val dragOffsetX = remember { Animatable(0f) }
-    val capsuleHeight = 31.dp
+    val capsuleHeight = 39.dp
 
     val prefs = remember { com.mirrly.tgproxy.MirrlyApplication.instance.prefsManager }
     val isCustomTheme by prefs.isCustomThemeEnabledFlow.collectAsState()
@@ -4060,7 +3884,7 @@ fun ProtocolSwitcherHeader(
             val maxCenteredCapsule = (rowMaxWidth - ronReservedWidth * 2f).coerceAtLeast(0.dp)
             val canKeepCapsuleCentered = maxCenteredCapsule >= 216.dp
             val capsuleWidth = if (canKeepCapsuleCentered) {
-                minOf(252.dp, maxCenteredCapsule)
+                minOf(500.dp, maxCenteredCapsule - 18.dp)
             } else {
                 (rowMaxWidth - ronReservedWidth - 4.dp).coerceIn(192.dp, 252.dp)
             }
@@ -4169,7 +3993,7 @@ fun ProtocolSwitcherHeader(
                             .fillMaxHeight()
                             .padding(2.5.dp)
                             .clip(RoundedCornerShape(13.dp))
-                            .background(switcherAccentColor.copy(alpha = 0.16f))
+                            .background(if (isCustomTheme) switcherAccentColor.copy(alpha = .35f) else Color(0xFFA1000D))
                             .border(
                                 1.dp,
                                 switcherAccentColor.copy(alpha = 0.55f),
@@ -4202,7 +4026,7 @@ fun ProtocolSwitcherHeader(
                         ) {
                             Text(
                                 text = "MTProto",
-                                color = if (currentTab == HomeScreenTab.MTPROTO) switcherAccentColor else TextMuted,
+                                color = if (currentTab == HomeScreenTab.MTPROTO) TextWhite else TextMuted,
                                 fontSize = 11.5.sp,
                                 fontWeight = if (currentTab == HomeScreenTab.MTPROTO) FontWeight.Bold else FontWeight.Medium,
                                 letterSpacing = 0.3.sp,
@@ -4230,7 +4054,7 @@ fun ProtocolSwitcherHeader(
                         ) {
                             Text(
                                 text = "SOCKS5",
-                                color = if (currentTab == HomeScreenTab.SOCKS5) switcherAccentColor else TextMuted,
+                                color = if (currentTab == HomeScreenTab.SOCKS5) TextWhite else TextMuted,
                                 fontSize = 11.5.sp,
                                 fontWeight = if (currentTab == HomeScreenTab.SOCKS5) FontWeight.Bold else FontWeight.Medium,
                                 letterSpacing = 0.3.sp,
@@ -4257,7 +4081,7 @@ fun ProtocolSwitcherHeader(
                         ) {
                             Text(
                                 text = "VPN",
-                                color = if (currentTab == HomeScreenTab.VPN) switcherAccentColor else TextMuted,
+                                color = if (currentTab == HomeScreenTab.VPN) TextWhite else TextMuted,
                                 fontSize = 11.5.sp,
                                 fontWeight = if (currentTab == HomeScreenTab.VPN) FontWeight.Bold else FontWeight.Medium,
                                 letterSpacing = 0.3.sp,

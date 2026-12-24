@@ -1,0 +1,13 @@
+<resources>
+    <string name="kr_home">خانه</string>
+    <string name="kr_log">گزارش‌ها</string>
+    <string name="kr_connection">اتصال</string>
+    <string name="kr_app">برنامه</string>
+    <string name="kr_help">راهنما</string>
+    <string name="kr_diagnostics">عیب‌یابی</string>
+    <string name="kr_about">درباره</string>
+    <string name="kr_appearance">ظاهر</string>
+    <string name="kr_route">مسیر</string>
+    <string name="kr_vpn">VPN و DNS</string>
+    <string name="kr_menu">ابزارها</string>
+</resources>

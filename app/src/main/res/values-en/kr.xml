@@ -1,0 +1,13 @@
+<resources>
+    <string name="kr_home">Home</string>
+    <string name="kr_log">Logs</string>
+    <string name="kr_connection">Connection</string>
+    <string name="kr_app">Application</string>
+    <string name="kr_help">Help</string>
+    <string name="kr_diagnostics">Diagnostics</string>
+    <string name="kr_about">About</string>
+    <string name="kr_appearance">Appearance</string>
+    <string name="kr_route">Route</string>
+    <string name="kr_vpn">VPN and DNS</string>
+    <string name="kr_menu">Tools</string>
+</resources>

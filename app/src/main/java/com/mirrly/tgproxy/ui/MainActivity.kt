@@ -1240,6 +1240,9 @@ class MainActivity : ComponentActivity() {
                         ) {
                             SettingsScreen(
                                 onBack = onNavigateBack,
+                                onHubLogs = onOpenLogs,
+                                onHubDiagnostics = onOpenDiagnostics,
+                                hubVisible = isSettings,
                                 onOpenAbout = onOpenAbout,
                                 onOpenTelegramChannel = onOpenTelegramChannel,
                                 onOpenUpdate = onOpenUpdate,

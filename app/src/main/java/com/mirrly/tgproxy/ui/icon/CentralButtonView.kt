@@ -105,6 +105,9 @@ fun CentralButtonView(
     }
 
     when {
+        presetId == "default" -> com.mirrly.tgproxy.ui.EclipseButton(
+            state, scaledModifier, effGlow, effStroke
+        )
         isVpn -> {
             if (presetId == "custom" && customCode.isNotBlank()) {
                 AnimatedDynamicVectorButton(

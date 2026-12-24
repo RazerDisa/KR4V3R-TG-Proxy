@@ -1,0 +1,13 @@
+<resources>
+    <string name="kr_home">Главная</string>
+    <string name="kr_log">Журнал</string>
+    <string name="kr_connection">Подключение</string>
+    <string name="kr_app">Приложение</string>
+    <string name="kr_help">Помощь</string>
+    <string name="kr_diagnostics">Диагностика</string>
+    <string name="kr_about">О приложении</string>
+    <string name="kr_appearance">Оформление</string>
+    <string name="kr_route">Маршрут</string>
+    <string name="kr_vpn">VPN и DNS</string>
+    <string name="kr_menu">Инструменты</string>
+</resources>

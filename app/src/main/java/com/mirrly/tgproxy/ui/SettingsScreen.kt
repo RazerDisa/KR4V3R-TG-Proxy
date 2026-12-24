@@ -93,6 +93,9 @@ import kotlinx.coroutines.launch
 @Composable
 fun SettingsScreen(
     onBack: () -> Unit,
+    onHubLogs: () -> Unit = {},
+    onHubDiagnostics: () -> Unit = {},
+    hubVisible: Boolean = false,
     onOpenAbout: () -> Unit = {},
     onOpenTelegramChannel: () -> Unit = {},
     onOpenUpdate: () -> Unit = {},
@@ -380,11 +383,35 @@ fun SettingsScreen(
     var selectedCategory by rememberSaveable { mutableStateOf(initialCategory) }
     val scrollState = rememberScrollState()
 
+    var atHub by rememberSaveable(initialCategoryNonce) { mutableStateOf(initialCategory == SettingsCategory.NETWORK) }
+    val showHub = { atHub = true }
+    androidx.activity.compose.BackHandler(enabled = hubVisible && !atHub) { showHub() }
     LaunchedEffect(initialCategoryNonce) {
         if (initialCategoryNonce > 0) {
             selectedCategory = initialCategory
             expandedInfoKey = null
         }
+    }
+
+    if (atHub) {
+        EclipseSettings(
+            onBack = onBack, onLogs = onHubLogs,
+            onNetwork = {
+                activeProtocolMode = if (proxyMode == ProxyMode.SOCKS5) SettingsProtocolMode.SOCKS5 else SettingsProtocolMode.MTPROTO
+                selectedCategory = SettingsCategory.NETWORK
+                atHub = false
+            },
+            onVpn = {
+                activeProtocolMode = SettingsProtocolMode.VPN
+                selectedCategory = SettingsCategory.NETWORK
+                atHub = false
+            },
+            onCategory = { selectedCategory = it; atHub = false },
+            onDiagnostic = onHubDiagnostics,
+            onUpdate = onOpenUpdate,
+            onLanguage = onLanguageChange
+        )
+        return
     }
 
     LaunchedEffect(selectedCategory) {
@@ -405,7 +432,7 @@ fun SettingsScreen(
             SettingsTopBar(
                 selectedCategory = selectedCategory,
                 onSelectCategory = { selectedCategory = it },
-                onBack = onBack
+                onBack = showHub
             )
 
             Column(
