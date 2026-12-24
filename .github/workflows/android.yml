@@ -2,7 +2,7 @@ name: KR4V3R Android
 on:
   push:
     branches: [main]
-    paths-ignore: ['**.md','docs/**']
+    paths-ignore: ['**.md','docs/**','.github/workflows/**']
   workflow_dispatch:
 permissions:
   contents: read
@@ -82,41 +82,3 @@ jobs:
           name: test-results
           path: '**/build/test-results/**/*.xml'
           if-no-files-found: ignore
-  launch:
-    needs: android
-    if: ${{ !cancelled() && needs.android.result == 'success' }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 16
-    steps:
-      - uses: actions/download-artifact@v4
-        with:
-          name: KR4V3R-universal
-      - name: Install on a clean emulator and verify app startup
-        timeout-minutes: 13
-        run: |
-          set -euo pipefail
-          sdk="$ANDROID_HOME/cmdline-tools/latest/bin"
-          image="system-images;android-35;google_apis;x86_64"
-          "$sdk/sdkmanager" "emulator" "$image" >/dev/null
-          echo no | "$sdk/avdmanager" create avd -n test -k "$image" --device pixel_6
-          if [[ -e /dev/kvm ]]; then sudo chown "$(id -un)" /dev/kvm; fi
-          "$ANDROID_HOME/emulator/emulator" -avd test -no-window -no-boot-anim -no-audio -no-snapshot -gpu swiftshader_indirect -cores 2 >emulator.log 2>&1 &
-          trap 'adb emu kill || true' EXIT
-          timeout 240 adb wait-for-device
-          for i in {1..100}; do
-            if [[ "$(adb shell getprop sys.boot_completed | tr -d '\r')" = 1 ]]; then break; fi
-            sleep 3
-          done
-          adb shell input keyevent 82
-          adb install KR4V3R-TG-Proxy-universal.apk
-          adb logcat -c
-          adb shell am start -W -n dev.kr4v3r.tgproxy/com.mirrly.tgproxy.ui.MainActivity
-          sleep 12
-          adb shell pidof dev.kr4v3r.tgproxy || { adb logcat -b crash -d; exit 1; }
-          adb shell dumpsys activity activities | grep -m1 'mResumedActivity\|topResumedActivity' || true
-          adb exec-out screencap -p > first-launch.png
-          test -s first-launch.png
-      - uses: actions/upload-artifact@v4
-        with:
-          name: First-launch
-          path: first-launch.png

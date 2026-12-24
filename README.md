@@ -32,7 +32,7 @@ Android-клиент для MTProto, SOCKS5 и системного VPN. Офо�
 ./gradlew :core:test :app:testDebugUnitTest
 ```
 
-APK появятся в `app/build/outputs/apk/debug/`. Процесс проверки описан в [android.yml](.github/workflows/android.yml). Для локальной релизной сборки с собственной подписью предусмотрены [образец настроек](keystore.properties.example) и задача `:app:assembleRelease`.
+APK появятся в `app/build/outputs/apk/debug/`. Процесс проверки описан в [android.yml](.github/workflows/android.yml). Отдельная [проверка запуска](.github/workflows/launch.yml) устанавливает универсальный APK на чистый эмулятор Android 15. Для локальной релизной сборки с собственной подписью предусмотрены [образец настроек](keystore.properties.example) и задача `:app:assembleRelease`.
 
 ## Авторы и лицензия
 

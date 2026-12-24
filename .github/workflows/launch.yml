@@ -1,0 +1,65 @@
+name: Android 15 launch verification
+on:
+  workflow_run:
+    workflows: ['KR4V3R Android']
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: Android build run ID
+        required: true
+        type: string
+  push:
+    branches: [main]
+    paths: ['.github/workflows/launch.yml']
+permissions:
+  actions: read
+  contents: read
+jobs:
+  launch:
+    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 16
+    steps:
+      - uses: actions/download-artifact@v5
+        with:
+          name: KR4V3R-universal
+          github-token: ${{ github.token }}
+          run-id: ${{ github.event.workflow_run.id || inputs.run_id || '51531533290' }}
+      - name: Install on a clean emulator and verify app startup
+        timeout-minutes: 13
+        run: |
+          set -euo pipefail
+          export PATH="$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH"
+          sdk="$ANDROID_HOME/cmdline-tools/latest/bin"
+          image="system-images;android-35;google_apis;x86_64"
+          "$sdk/sdkmanager" "platform-tools" "emulator" "$image" >/dev/null
+          adb version
+          sha256sum KR4V3R-TG-Proxy-universal.apk
+          if [[ "$GITHUB_EVENT_NAME" = push ]]; then echo "7c623c236e53c1c52681e7b22cc07fa4875b101812001b8725f95b660c3bea4e  KR4V3R-TG-Proxy-universal.apk" | sha256sum -c -; fi
+          echo no | "$sdk/avdmanager" create avd -n test -k "$image" --device pixel_6
+          if [[ -e /dev/kvm ]]; then sudo chown "$(id -un)" /dev/kvm; fi
+          "$ANDROID_HOME/emulator/emulator" -avd test -no-window -no-boot-anim -no-audio -no-snapshot -gpu swiftshader_indirect -cores 2 >emulator.log 2>&1 &
+          trap 'adb emu kill || true' EXIT
+          timeout 240 adb wait-for-device || { tail -100 emulator.log; exit 1; }
+          for i in {1..100}; do
+            if [[ "$(adb shell getprop sys.boot_completed | tr -d '\r')" = 1 ]]; then break; fi
+            sleep 3
+          done
+          test "$(adb shell getprop sys.boot_completed | tr -d '\r')" = 1
+          adb shell input keyevent 82
+          adb install KR4V3R-TG-Proxy-universal.apk
+          adb logcat -c
+          adb shell am start -W -n dev.kr4v3r.tgproxy/com.mirrly.tgproxy.ui.MainActivity
+          sleep 12
+          adb shell pidof dev.kr4v3r.tgproxy || { adb logcat -b crash -d; exit 1; }
+          adb shell dumpsys activity activities > activities.txt
+          grep -m1 'mResumedActivity\|topResumedActivity' activities.txt || true
+          adb shell dumpsys window | grep -E 'mCurrentFocus|mFocusedApp' || true
+          adb exec-out screencap -p > first-launch.png
+          test -s first-launch.png
+      - uses: actions/upload-artifact@v4
+        with:
+          name: First-launch
+          path: first-launch.png
