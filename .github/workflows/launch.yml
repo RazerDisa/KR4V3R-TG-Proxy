@@ -33,7 +33,7 @@ jobs:
           set -euo pipefail
           export PATH="$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH"
           sdk="$ANDROID_HOME/cmdline-tools/latest/bin"
-          image="system-images;android-35;google_apis;x86_64"
+          image="system-images;android-35;default;x86_64"
           "$sdk/sdkmanager" "platform-tools" "emulator" "$image" >/dev/null
           adb version
           sha256sum KR4V3R-TG-Proxy-universal.apk
@@ -62,18 +62,29 @@ jobs:
             sleep 3
           done
           test "$(adb shell getprop sys.boot_completed | tr -d '\r')" = 1
+          adb shell wm size 720x1600
+          adb shell wm density 300
           adb shell input keyevent 82
+          sleep 25
           adb install KR4V3R-TG-Proxy-universal.apk
           adb logcat -c
           adb shell am start -W -n dev.kr4v3r.tgproxy/com.mirrly.tgproxy.ui.MainActivity
-          sleep 12
+          sleep 15
+          if adb shell dumpsys window | grep 'mCurrentFocus=' | grep -q 'permissioncontroller'; then
+            adb shell input keyevent BACK
+          fi
+          sleep 10
           adb shell pidof dev.kr4v3r.tgproxy || { adb logcat -b crash -d; exit 1; }
           adb shell dumpsys activity activities > activities.txt
           grep -m1 'mResumedActivity\|topResumedActivity' activities.txt || true
           adb shell dumpsys window | grep -E 'mCurrentFocus|mFocusedApp' || true
           adb exec-out screencap -p > first-launch.png
           test -s first-launch.png
+          grep -E '(mResumedActivity|topResumedActivity).*dev.kr4v3r.tgproxy' activities.txt
+          adb shell dumpsys window > windows.txt
+          grep -E 'mCurrentFocus=.*dev.kr4v3r.tgproxy/' windows.txt
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: First-launch
           path: first-launch.png
