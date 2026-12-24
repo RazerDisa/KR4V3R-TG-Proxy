@@ -5,11 +5,11 @@
 -->
 <resources>
     <!-- App Metadata -->
-    <string name="app_name">Mirrly TG Proxy</string>
+    <string name="app_name">KR4V3R TG Proxy</string>
     <string name="app_slogan">پروکسی امن داخلی برای تلگرام</string>
 
     <!-- Onboarding Screen -->
-    <string name="onboarding_brand_title">MIRRLY TG PROXY</string>
+    <string name="onboarding_brand_title">KR4V3R TG PROXY</string>
     <string name="onboarding_brand_subtitle">درگاه پروکسی امن برای تلگرام</string>
     <string name="onboarding_step_language_title">انتخاب زبان رابط کاربری</string>
     <string name="onboarding_step_language_desc">می‌توانید زبان رابط را در هر زمان از تنظیمات برنامه تغییر دهید.</string>
@@ -47,12 +47,12 @@
     <string name="onboarding_bg_oem_title">شروع خودکار و اجرای پس‌زمینه</string>
     <string name="onboarding_bg_oem_btn">باز کردن تنظیمات اجرا</string>
     <string name="onboarding_bg_oem_btn_reopen">باز کردن مجدد</string>
-    <string name="onboarding_bg_oem_steps_honor">۱. روی «باز کردن تنظیمات اجرا» بزنید.\n۲. برنامه Mirrly TG Proxy را پیدا کرده و مدیریت را روی حالت دستی بگذارید.\n۳. گزینه‌های شروع خودکار، اجرای غیرمستقیم و اجرا در پس‌زمینه را روشن کرده و تأیید کنید.\n۴. در برنامه‌های اخیر کارت برنامه را به پایین بکشید تا قفل شود.</string>
-    <string name="onboarding_bg_oem_steps_xiaomi">۱. روی «شروع خودکار» بزنید و شروع خودکار در پس‌زمینه را برای Mirrly TG Proxy فعال کنید.\n۲. روی «مصرف پس‌زمینه» بزنید و «بدون محدودیت» را انتخاب کنید.\n۳. در برنامه‌های اخیر کارت برنامه را نگه دارید و آیکون قفل را بزنید.</string>
-    <string name="onboarding_bg_oem_steps_oppo">۱. روی «شروع خودکار» بزنید و شروع خودکار را برای Mirrly TG Proxy فعال کنید.\n۲. روی «مصرف پس‌زمینه» بزنید و فعالیت پس‌زمینه را مجاز کنید.\n۳. در برنامه‌های اخیر منوی کارت برنامه را باز کرده و قفل را انتخاب کنید.</string>
-    <string name="onboarding_bg_oem_steps_vivo">۱. روی «شروع خودکار» بزنید و اجرای پس‌زمینه را برای Mirrly TG Proxy فعال کنید.\n۲. روی «مصرف پس‌زمینه» بزنید و «مصرف انرژی بالا در پس‌زمینه» را مجاز کنید (یا در اطلاعات برنامه، باتری را روی «بدون محدودیت» بگذارید).\n۳. در برنامه‌های اخیر، آیکون قفل بالایی کارت Mirrly TG Proxy را بزنید (نه پنجره کوچک).</string>
-    <string name="onboarding_bg_oem_steps_samsung">۱. روی «تنظیمات باتری» بزنید و در Device care -&gt; Battery -&gt; Background usage limits برنامه Mirrly TG Proxy را به Never sleeping apps اضافه کنید.\n۲. در اطلاعات برنامه -&gt; باتری، گزینه Unrestricted را انتخاب کنید.</string>
-    <string name="onboarding_bg_oem_steps_transsion">۱. روی «شروع خودکار» بزنید و شروع خودکار را برای Mirrly TG Proxy فعال کنید.\n۲. روی «مصرف پس‌زمینه» بزنید و فعالیت پس‌زمینه بدون محدودیت را مجاز کنید.\n۳. کارت برنامه را در برنامه‌های اخیر قفل کنید.</string>
+    <string name="onboarding_bg_oem_steps_honor">۱. روی «باز کردن تنظیمات اجرا» بزنید.\n۲. برنامه KR4V3R TG Proxy را پیدا کرده و مدیریت را روی حالت دستی بگذارید.\n۳. گزینه‌های شروع خودکار، اجرای غیرمستقیم و اجرا در پس‌زمینه را روشن کرده و تأیید کنید.\n۴. در برنامه‌های اخیر کارت برنامه را به پایین بکشید تا قفل شود.</string>
+    <string name="onboarding_bg_oem_steps_xiaomi">۱. روی «شروع خودکار» بزنید و شروع خودکار در پس‌زمینه را برای KR4V3R TG Proxy فعال کنید.\n۲. روی «مصرف پس‌زمینه» بزنید و «بدون محدودیت» را انتخاب کنید.\n۳. در برنامه‌های اخیر کارت برنامه را نگه دارید و آیکون قفل را بزنید.</string>
+    <string name="onboarding_bg_oem_steps_oppo">۱. روی «شروع خودکار» بزنید و شروع خودکار را برای KR4V3R TG Proxy فعال کنید.\n۲. روی «مصرف پس‌زمینه» بزنید و فعالیت پس‌زمینه را مجاز کنید.\n۳. در برنامه‌های اخیر منوی کارت برنامه را باز کرده و قفل را انتخاب کنید.</string>
+    <string name="onboarding_bg_oem_steps_vivo">۱. روی «شروع خودکار» بزنید و اجرای پس‌زمینه را برای KR4V3R TG Proxy فعال کنید.\n۲. روی «مصرف پس‌زمینه» بزنید و «مصرف انرژی بالا در پس‌زمینه» را مجاز کنید (یا در اطلاعات برنامه، باتری را روی «بدون محدودیت» بگذارید).\n۳. در برنامه‌های اخیر، آیکون قفل بالایی کارت KR4V3R TG Proxy را بزنید (نه پنجره کوچک).</string>
+    <string name="onboarding_bg_oem_steps_samsung">۱. روی «تنظیمات باتری» بزنید و در Device care -&gt; Battery -&gt; Background usage limits برنامه KR4V3R TG Proxy را به Never sleeping apps اضافه کنید.\n۲. در اطلاعات برنامه -&gt; باتری، گزینه Unrestricted را انتخاب کنید.</string>
+    <string name="onboarding_bg_oem_steps_transsion">۱. روی «شروع خودکار» بزنید و شروع خودکار را برای KR4V3R TG Proxy فعال کنید.\n۲. روی «مصرف پس‌زمینه» بزنید و فعالیت پس‌زمینه بدون محدودیت را مجاز کنید.\n۳. کارت برنامه را در برنامه‌های اخیر قفل کنید.</string>
     <string name="onboarding_bg_oem_steps_generic">برای این سیستم‌عامل منوی جداگانه‌ای لازم نیست. می‌توانید مستقیم ادامه دهید.</string>
     <string name="onboarding_bg_unused_app_pause_hint">در اطلاعات برنامه، گزینه «توقف فعالیت برنامه در صورت عدم استفاده» را نیز غیرفعال کنید.</string>
     <string name="onboarding_bg_device_detected">دستگاه: %1$s</string>
@@ -121,7 +121,7 @@
 
     <!-- Notifications -->
     <string name="notification_channel_name">سرویس پروکسی Mirrly</string>
-    <string name="notification_channel_desc">اعلان‌های پس‌زمینه سرویس Mirrly TG Proxy</string>
+    <string name="notification_channel_desc">اعلان‌های پس‌زمینه سرویس KR4V3R TG Proxy</string>
     <string name="notification_proxy_running">پروکسی فعال است</string>
 
     <string name="exit_press_again">برای خروج، دوباره دکمه بازگشت را بزنید</string>
@@ -1227,7 +1227,7 @@
     <string name="cf_guide_step_pc_5_title">ذخیره و انتشار نهایی</string>
     <string name="cf_guide_step_pc_5_desc">کد کپی‌شده را در ویرایشگر کلودفلر قرار داده و دکمه «Save and Deploy» در بالا سمت راست را بزنید.</string>
     <string name="cf_guide_step_pc_6_title">کپی آدرس و ثبت در برنامه</string>
-    <string name="cf_guide_step_pc_6_desc">آدرس عمومی تولیدشده (مثلاً my-tg-proxy.username.workers.dev) را کپی کرده و در بخش مدیریت ورکرهای Mirrly TG Proxy وارد کنید.</string>
+    <string name="cf_guide_step_pc_6_desc">آدرس عمومی تولیدشده (مثلاً my-tg-proxy.username.workers.dev) را کپی کرده و در بخش مدیریت ورکرهای KR4V3R TG Proxy وارد کنید.</string>
     <string name="cf_guide_step_ph_1_title">باز کردن کلودفلر در گوشی</string>
     <string name="cf_guide_step_ph_1_desc">در مرورگر گوشی وارد آدرس dash.cloudflare.com شوید.</string>
     <string name="cf_guide_step_ph_1_action">ورود به کلودفلر</string>
@@ -1377,7 +1377,7 @@
 
 دانلود آخرین نسخه برنامه:
 %5$s</string>
-    <string name="wm_share_subject">ورکر کلودفلر برای Mirrly TG Proxy</string>
+    <string name="wm_share_subject">ورکر کلودفلر برای KR4V3R TG Proxy</string>
     <string name="wm_share_chooser_title">اشتراک‌گذاری ورکر</string>
     <string name="wm_filter_all">همه</string>
     <string name="wm_filter_official">رسمی</string>

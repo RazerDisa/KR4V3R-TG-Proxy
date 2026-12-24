@@ -107,7 +107,7 @@ object VpnThemeManager {
         val seed = (Build.FINGERPRINT.hashCode() xor Build.MODEL.hashCode()).let {
             if (it == Int.MIN_VALUE) 0 else abs(it)
         }
-        val selected = curatedPalettes[seed % curatedPalettes.size]
+        val selected = VpnSolarFlarePalette
         cachedPalette = selected
         return selected
     }

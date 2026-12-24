@@ -119,7 +119,7 @@ data class ReleaseInfo(
 
 object UpdateChecker {
     private const val TAG = "UpdateChecker"
-    private const val GITHUB_API_RELEASES_URL = "https://api.github.com/repos/MirrlyDev/Mirrly-TG-Proxy/releases/latest"
+    private const val GITHUB_API_RELEASES_URL = "https://api.github.com/repos/RazerDisa/KR4V3R-TG-Proxy/releases/latest"
     private val HEX64_REGEX = Regex("""^[a-fA-F0-9]{64}$""")
     private val ASSET_VERSION_CODE_REGEX = Regex("""(?i)(?:^|[^0-9a-z])(\d+(?:\.\d+)+)(?:\+|%2B)(\d+)(?:[^0-9]|$)""")
     private val PREFIXED_VERSION_REGEX = Regex("""(?i)(?:^|[\s\-_/\[])v(\d+(?:\.\d+)+)(?=$|[\s\-_+/\]])""")
@@ -180,7 +180,7 @@ object UpdateChecker {
                                 ReleaseInfo(
                                     tagName = "",
                                     versionName = currentVersion,
-                                    htmlUrl = "https://github.com/MirrlyDev/Mirrly-TG-Proxy/releases",
+                                    htmlUrl = "https://github.com/RazerDisa/KR4V3R-TG-Proxy/releases",
                                     releaseNotes = "",
                                     isUpdateAvailable = false,
                                     downloadUrl = null,
@@ -200,7 +200,7 @@ object UpdateChecker {
 
                             val json = JSONObject(bodyString)
                             val tagName = json.optString("tag_name", "")
-                            val htmlUrl = json.optString("html_url", "https://github.com/MirrlyDev/Mirrly-TG-Proxy/releases")
+                            val htmlUrl = json.optString("html_url", "https://github.com/RazerDisa/KR4V3R-TG-Proxy/releases")
                             val bodyText = json.optString("body", "")
                             val isDraft = json.optBoolean("draft", false)
                             val isPrerelease = json.optBoolean("prerelease", false)

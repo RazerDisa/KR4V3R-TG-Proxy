@@ -47,10 +47,10 @@ enum class AppIconPreset(
         subtitleRes = R.string.app_icon_default_sub,
         mipmapRes = R.mipmap.ic_launcher_default,
         bgDrawableRes = R.drawable.ic_launcher_bg_black,
-        fgDrawableRes = R.drawable.ic_launcher_mirrly,
+        fgDrawableRes = R.drawable.kr_eclipse,
         monochromeMaskRes = R.drawable.ic_launcher_monochrome_mask,
         fgInsetFraction = 0.08f,
-        accentHint = Color(0xFF00F5D4)
+        accentHint = Color(0xFFFF303B)
     ),
     LEGACY(
         id = "legacy",
@@ -76,7 +76,7 @@ enum class AppIconPreset(
         fgDrawableRes = R.drawable.ic_launcher_outline_fg,
         monochromeMaskRes = R.drawable.ic_launcher_monochrome_mask,
         fgInsetFraction = 0f,
-        accentHint = Color(0xFF00F5D4)
+        accentHint = Color(0xFFFF303B)
     ),
     STEALTH(
         id = "stealth",

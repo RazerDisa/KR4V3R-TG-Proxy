@@ -273,7 +273,7 @@ fun AboutScreen(
                         }
 
                         Text(
-                            text = stringResource(R.string.about_creator_subtitle),
+                            text = stringResource(R.string.about_creator_subtitle) + "\n\nKR4V3R TG Proxy · GNU GPL v3\nДанный продукт является сторонним форком на основе исходного кода Mirrly TG Proxy. Оригинальный проект: R1Xern (Mirrly Dev).\nhttps://github.com/MirrlyDev/Mirrly-TG-Proxy",
                             fontSize = 12.5.sp,
                             fontWeight = FontWeight.Medium,
                             color = TextMuted,

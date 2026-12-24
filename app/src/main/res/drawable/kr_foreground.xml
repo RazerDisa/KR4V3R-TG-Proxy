@@ -1,0 +1,4 @@
+<inset xmlns:android="http://schemas.android.com/apk/res/android"
+    android:inset="12dp">
+    <bitmap android:gravity="fill" android:filter="true" android:src="@drawable/kr_eclipse"/>
+</inset>

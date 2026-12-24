@@ -184,7 +184,7 @@ class MirrlyBridgeReceiver : BroadcastReceiver() {
     companion object {
         private const val TAG = "MirrlyBridge"
 
-        const val PERMISSION_BRIDGE_CONTROL = "com.mirrly.tgproxy.permission.BRIDGE_CONTROL"
+        const val PERMISSION_BRIDGE_CONTROL = "dev.kr4v3r.tgproxy.permission.BRIDGE_CONTROL"
         const val ACTION_BRIDGE_CMD = "com.mirrly.tgproxy.BRIDGE_CMD"
         const val ACTION_QUERY_STATUS = "com.mirrly.tgproxy.QUERY_STATUS"
         const val ACTION_STATUS_BROADCAST = "com.mirrly.tgproxy.STATUS_BROADCAST"

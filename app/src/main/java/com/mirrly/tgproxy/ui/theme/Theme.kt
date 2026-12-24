@@ -59,10 +59,10 @@ import kotlinx.coroutines.delay
 
 // Deep True Pure Black AMOLED Neutral Android Palette (0% Blue Tint)
 val AmoledBackground = Color(0xFF000000)
-val AmoledSurfaceLow = Color(0xFF08080A)
-val AmoledSurface = Color(0xFF101012)
-val AmoledSurfaceHigh = Color(0xFF18181C)
-val AmoledBorder = Color(0xFF222226)
+val AmoledSurfaceLow = Color(0xFF0D090A)
+val AmoledSurface = Color(0xFF130E10)
+val AmoledSurfaceHigh = Color(0xFF21191C)
+val AmoledBorder = Color(0xFF493137)
 
 val ActiveGreenLed: Color
     @Composable
@@ -74,28 +74,28 @@ val ActiveGreenGlow: Color
 
 val InactiveGrayLed = Color(0xFF383840)
 val TextWhite = Color(0xFFFFFFFF)
-val TextMuted = Color(0xFF888894)
-val MinimalAccent = Color(0xFF00F5D4)
+val TextMuted = Color(0xFFB4ACAF)
+val MinimalAccent = Color(0xFFFF3641)
 val BloodRed = Color(0xFFFF1744)
 val BloodRedDark = Color(0xFFD50000)
 
-// MTProto Protocol Theme (Signature Neon Cyan / Emerald)
-val MtprotoAccent = Color(0xFF00F5D4)
-val MtprotoGlow = Color(0x3D00F5D4)
-val MtprotoSecondary = Color(0xFF00B4D8)
-val MtprotoLight = Color(0xFF00FF87)
-val MtprotoEmerald = Color(0xFF00E676)
+// MTProto Protocol Theme (Eclipse)
+val MtprotoAccent = Color(0xFFFF3641)
+val MtprotoGlow = Color(0x3DFF3641)
+val MtprotoSecondary = Color(0xFFD71123)
+val MtprotoLight = Color(0xFFFF747B)
+val MtprotoEmerald = Color(0xFFFF2432)
 
-// SOCKS5 Protocol Theme (Neon Violet / Purple)
-val Socks5Accent = Color(0xFFB388FF)
-val Socks5Glow = Color(0x3DB388FF)
+// SOCKS5 Protocol Theme (Ruby)
+val Socks5Accent = Color(0xFFFF5264)
+val Socks5Glow = Color(0x3DFF5264)
 
 // VPN Protocol Theme (Electric Amber / Gold)
 val VpnAccent = Color(0xFFFFA000)
 val VpnGlow = Color(0x3DFFA000)
-val Socks5Secondary = Color(0xFF7C4DFF)
-val Socks5Light = Color(0xFFC084FC)
-val Socks5Indigo = Color(0xFF818CF8)
+val Socks5Secondary = Color(0xFFBD143F)
+val Socks5Light = Color(0xFFFF8392)
+val Socks5Indigo = Color(0xFFE92E61)
 
 
 data class ProtocolColors(
@@ -114,10 +114,10 @@ val MtprotoPalette = ProtocolColors(
     glow = MtprotoGlow,
     secondary = MtprotoSecondary,
     light = MtprotoLight,
-    orb1 = Color(0xFF00F5D4),
-    orb2 = Color(0xFF00FF87),
-    orb3 = Color(0xFF00E676),
-    orb4 = Color(0xFF00B4D8)
+    orb1 = Color(0xFFFF3641),
+    orb2 = Color(0xFFFF747B),
+    orb3 = Color(0xFFFF2432),
+    orb4 = Color(0xFFD71123)
 )
 
 val Socks5Palette = ProtocolColors(
@@ -125,10 +125,10 @@ val Socks5Palette = ProtocolColors(
     glow = Socks5Glow,
     secondary = Socks5Secondary,
     light = Socks5Light,
-    orb1 = Color(0xFFB388FF),
-    orb2 = Color(0xFFC084FC),
-    orb3 = Color(0xFF7C4DFF),
-    orb4 = Color(0xFF818CF8)
+    orb1 = Color(0xFFFF5264),
+    orb2 = Color(0xFFFF8392),
+    orb3 = Color(0xFFBD143F),
+    orb4 = Color(0xFFE92E61)
 )
 
 

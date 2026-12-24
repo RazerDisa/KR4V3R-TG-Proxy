@@ -1,0 +1,84 @@
+name: KR4V3R Android
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['**.md','docs/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: kr4v3r-android-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Prepare Android SDK and contract tests
+        run: |
+          sdkmanager "platforms;android-36" "build-tools;36.0.0"
+          git clone --depth 1 https://github.com/MirrlyDev/mirrlyengine.git ../mirrlyengine
+          chmod +x gradlew
+      - name: Build all Android architectures
+        run: ./gradlew :app:assembleDebug --stacktrace --max-workers=2
+      - name: Check APK and signing certificate
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p packages
+          buildtools="$ANDROID_HOME/build-tools/36.0.0"
+          for abi in universal arm64-v8a armeabi-v7a x86 x86_64; do
+            file=$(find app/build/outputs/apk/debug -name "*-$abi.apk" -print -quit)
+            dest=packages/KR4V3R-TG-Proxy-$abi.apk
+            cp "$file" "$dest"
+            "$buildtools/apksigner" verify --print-certs "$dest"
+            "$buildtools/aapt" dump badging "$dest" > "$RUNNER_TEMP/metadata"
+            head -n 2 "$RUNNER_TEMP/metadata"
+            grep -q "package: name='dev.kr4v3r.tgproxy'" "$RUNNER_TEMP/metadata"
+            grep -q "application-label:'KR4V3R TG Proxy'" "$RUNNER_TEMP/metadata"
+          done
+          unzip -Z1 packages/KR4V3R-TG-Proxy-universal.apk > "$RUNNER_TEMP/files"
+          for abi in arm64-v8a armeabi-v7a x86 x86_64; do
+            for lib in mirrlyengine mirrlyvpn masquevpn; do
+              grep -Fxq "lib/$abi/lib$lib.so" "$RUNNER_TEMP/files"
+            done
+          done
+          cd packages
+          sha256sum *.apk | tee SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: KR4V3R-universal
+          path: packages/*-universal.apk
+          compression-level: 0
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: KR4V3R-ARM64
+          path: packages/*-arm64-v8a.apk
+          compression-level: 0
+      - uses: actions/upload-artifact@v4
+        with:
+          name: KR4V3R-other-architectures
+          path: |
+            packages/*.apk
+            !packages/*-arm64-v8a.apk
+            !packages/*-universal.apk
+            packages/SHA256SUMS
+          compression-level: 0
+      - name: Test Kotlin modules
+        run: ./gradlew :core:test :app:testDebugUnitTest --continue --max-workers=2
+      - name: Collect test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results
+          path: '**/build/test-results/**/*.xml'
+          if-no-files-found: ignore

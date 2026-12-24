@@ -5,11 +5,11 @@
 -->
 <resources>
     <!-- App Metadata -->
-    <string name="app_name">Mirrly TG Proxy</string>
+    <string name="app_name">KR4V3R TG Proxy</string>
     <string name="app_slogan">Локальный прокси для Telegram</string>
 
     <!-- Onboarding Screen -->
-    <string name="onboarding_brand_title">MIRRLY TG PROXY</string>
+    <string name="onboarding_brand_title">KR4V3R TG PROXY</string>
     <string name="onboarding_brand_subtitle">LOCAL PROXY GATEWAY FOR TELEGRAM</string>
     <string name="onboarding_step_language_title">ВЫБЕРИТЕ ЯЗЫК ИНТЕРФЕЙСА</string>
     <string name="onboarding_step_language_desc">Язык интерфейса можно изменить в любой момент в настройках приложения.</string>
@@ -68,12 +68,12 @@
     <string name="onboarding_bg_oem_title">Автозапуск и работа в фоне</string>
     <string name="onboarding_bg_oem_btn">Открыть настройки запуска</string>
     <string name="onboarding_bg_oem_btn_reopen">Открыть еще раз</string>
-    <string name="onboarding_bg_oem_steps_honor">1. Нажмите «Открыть настройки запуска» ниже.\n2. Найдите Mirrly TG Proxy и переключите управление на ручной режим.\n3. Включите Автозапуск, Косвенный запуск и Работа в фоне, затем нажмите ОК.\n4. В «Недавних» потяните карточку приложения вниз, чтобы закрепить замком.</string>
-    <string name="onboarding_bg_oem_steps_xiaomi">1. Нажмите «Автозапуск» ниже и включите Автозапуск в фоне для Mirrly TG Proxy.\n2. Нажмите «Фоновое питание» (Контроль активности) и выберите «Нет ограничений».\n3. В «Недавних» зажмите карточку приложения и нажмите иконку замка.</string>
-    <string name="onboarding_bg_oem_steps_oppo">1. Нажмите «Автозапуск» ниже и разрешите Автозапуск для Mirrly TG Proxy.\n2. Нажмите «Фоновое питание» и выберите «Разрешить фоновую активность».\n3. В «Недавних» откройте меню карточки приложения и выберите «Заблокировать».</string>
-    <string name="onboarding_bg_oem_steps_vivo">1. Нажмите «Автозапуск» ниже и разрешите фоновый запуск для Mirrly TG Proxy.\n2. Нажмите «Фоновое питание» и выберите «Высокое фоновое энергопотребление» (или в «О приложении -&gt; Батарея» выберите «Не ограничено»).\n3. В «Недавних» нажмите верхнюю иконку замка на карточке Mirrly TG Proxy (не «Маленькое окно»).</string>
-    <string name="onboarding_bg_oem_steps_samsung">1. Нажмите «Настройки батареи» ниже и в «Обслуживание устройства -&gt; Батарея -&gt; Ограничения фонового использования» добавьте Mirrly TG Proxy в «Приложения, которые никогда не переводятся в спящий режим».\n2. В «О приложении -&gt; Батарея» выберите «Не ограничено».</string>
-    <string name="onboarding_bg_oem_steps_transsion">1. Нажмите «Автозапуск» ниже и включите Автозапуск для Mirrly TG Proxy.\n2. Нажмите «Фоновое питание» и разрешите фоновую работу без ограничений.\n3. В «Недавних» закрепите карточку приложения замком.</string>
+    <string name="onboarding_bg_oem_steps_honor">1. Нажмите «Открыть настройки запуска» ниже.\n2. Найдите KR4V3R TG Proxy и переключите управление на ручной режим.\n3. Включите Автозапуск, Косвенный запуск и Работа в фоне, затем нажмите ОК.\n4. В «Недавних» потяните карточку приложения вниз, чтобы закрепить замком.</string>
+    <string name="onboarding_bg_oem_steps_xiaomi">1. Нажмите «Автозапуск» ниже и включите Автозапуск в фоне для KR4V3R TG Proxy.\n2. Нажмите «Фоновое питание» (Контроль активности) и выберите «Нет ограничений».\n3. В «Недавних» зажмите карточку приложения и нажмите иконку замка.</string>
+    <string name="onboarding_bg_oem_steps_oppo">1. Нажмите «Автозапуск» ниже и разрешите Автозапуск для KR4V3R TG Proxy.\n2. Нажмите «Фоновое питание» и выберите «Разрешить фоновую активность».\n3. В «Недавних» откройте меню карточки приложения и выберите «Заблокировать».</string>
+    <string name="onboarding_bg_oem_steps_vivo">1. Нажмите «Автозапуск» ниже и разрешите фоновый запуск для KR4V3R TG Proxy.\n2. Нажмите «Фоновое питание» и выберите «Высокое фоновое энергопотребление» (или в «О приложении -&gt; Батарея» выберите «Не ограничено»).\n3. В «Недавних» нажмите верхнюю иконку замка на карточке KR4V3R TG Proxy (не «Маленькое окно»).</string>
+    <string name="onboarding_bg_oem_steps_samsung">1. Нажмите «Настройки батареи» ниже и в «Обслуживание устройства -&gt; Батарея -&gt; Ограничения фонового использования» добавьте KR4V3R TG Proxy в «Приложения, которые никогда не переводятся в спящий режим».\n2. В «О приложении -&gt; Батарея» выберите «Не ограничено».</string>
+    <string name="onboarding_bg_oem_steps_transsion">1. Нажмите «Автозапуск» ниже и включите Автозапуск для KR4V3R TG Proxy.\n2. Нажмите «Фоновое питание» и разрешите фоновую работу без ограничений.\n3. В «Недавних» закрепите карточку приложения замком.</string>
     <string name="onboarding_bg_oem_steps_generic">Отдельное меню автозапуска для этой системы не требуется. Шаг можно пропустить.</string>
     <string name="onboarding_bg_unused_app_pause_hint">В разделе «О приложении» также отключите «Приостанавливать работу приложения при неиспользовании».</string>
     <string name="onboarding_bg_device_detected">Устройство: %1$s</string>
@@ -141,8 +141,8 @@
     <string name="status_disconnecting">ОТКЛЮЧЕНИЕ...</string>
 
     <!-- Notifications -->
-    <string name="notification_channel_name">Служба прокси Mirrly</string>
-    <string name="notification_channel_desc">Уведомления фоновой службы прокси Mirrly TG Proxy</string>
+    <string name="notification_channel_name">Служба прокси KR4V3R</string>
+    <string name="notification_channel_desc">Уведомления фоновой службы прокси KR4V3R TG Proxy</string>
     <string name="notification_proxy_running">Прокси активен</string>
 
     <string name="exit_press_again">Нажмите еще раз для выхода</string>
@@ -151,7 +151,7 @@
     <string name="worker_import_error">Ошибка импорта</string>
     <string name="status_waiting_network">Ожидание сети</string>
     <string name="status_offline">Ожидание сети • Офлайн</string>
-    <string name="status_protection_disabled">Прокси отключен • Нажмите кнопку для запуска</string>
+    <string name="status_protection_disabled">Нажмите для подключения</string>
     <string name="status_stopping">Остановка соединения...</string>
     <string name="status_optimizing_route">Оптимизация маршрута...</string>
     <string name="status_selecting_optimal_node">Выбор оптимального узла...</string>
@@ -264,7 +264,7 @@
     <string name="label_total">Всего: %1$s</string>
     <string name="msg_start_proxy_first">Включите прокси сначала!</string>
     <string name="msg_link_copied">Ссылка %1$s скопирована!</string>
-    <string name="action_to_telegram">В Telegram</string>
+    <string name="action_to_telegram">Открыть Telegram</string>
     <string name="err_socks5_auth_start">Ошибка запуска службы после настройки SOCKS5 auth: %1$s</string>
     <string name="err_tg_client_not_found">Telegram клиент не найден</string>
     <string name="err_tg_open_client">Ошибка открытия клиента</string>
@@ -381,7 +381,7 @@
     <string name="autostart_guide_badge">РУКОВОДСТВО ПО АВТОЗАПУСКУ</string>
     <string name="autostart_guide_title">Автозапуск в Android</string>
     <string name="autostart_how_it_works_title">Как работает автозапуск:</string>
-    <string name="autostart_how_it_works_desc">• При включении или перезагрузке смартфона система посылает сигнал готовности (BOOT_COMPLETED) — служба Mirrly TG Proxy автоматически поднимается в фоне.\n• При каждом открытии самого приложения прокси также автоматически включает туннель без необходимости нажимать кнопку «Старт».\n\nПОЧЕМУ ТРЕБУЕТСЯ НАСТРОЙКА:\nОболочки (Xiaomi, Samsung, Huawei, BBK и др.) в целях экономии батареи жестко блокируют автозапуск и замораживают фоновые процессы. Для бесперебойной работы выберите вашу систему из списка ниже и выполните указанные шаги.</string>
+    <string name="autostart_how_it_works_desc">• При включении или перезагрузке смартфона система посылает сигнал готовности (BOOT_COMPLETED) — служба KR4V3R TG Proxy автоматически поднимается в фоне.\n• При каждом открытии самого приложения прокси также автоматически включает туннель без необходимости нажимать кнопку «Старт».\n\nПОЧЕМУ ТРЕБУЕТСЯ НАСТРОЙКА:\nОболочки (Xiaomi, Samsung, Huawei, BBK и др.) в целях экономии батареи жестко блокируют автозапуск и замораживают фоновые процессы. Для бесперебойной работы выберите вашу систему из списка ниже и выполните указанные шаги.</string>
     <string name="autostart_version_warning">Внимание: в зависимости от версии Android (11, 12, 13, 14, 15) и конкретной сборки прошивки названия разделов и пунктов меню могут незначительно отличаться.</string>
     <string name="autostart_select_os_label">Выберите вашу систему:</string>
     <string name="autostart_btn_open_settings">Открыть настройки приложения</string>
@@ -677,7 +677,7 @@
     <!-- Donation Screen & Multi-method Support Dialog -->
     <string name="donate_dialog_category">ПОДДЕРЖКА АВТОРА</string>
     <string name="donate_dialog_title">Поддержать разработку</string>
-    <string name="donate_dialog_desc">Mirrly TG Proxy остается полностью бесплатным и с открытым исходным кодом. Донаты идут на новый компьютер, розыгрыши в Telegram-канале и сок «Добрый» мандарин-апельсин для автора. Поддержка строго добровольная.</string>
+    <string name="donate_dialog_desc">KR4V3R TG Proxy остается полностью бесплатным и с открытым исходным кодом. Донаты идут на новый компьютер, розыгрыши в Telegram-канале и сок «Добрый» мандарин-апельсин для автора. Поддержка строго добровольная.</string>
     <string name="donate_method_cloudtips_title">CloudTips</string>
     <string name="donate_method_cloudtips_desc">Банковские карты РФ, СБП, Mir Pay.\nПри оплате обязательно снимайте галочку комиссии сервиса.</string>
     <string name="donate_method_yandex_tips_title">Яндекс Чаевые</string>
@@ -764,7 +764,7 @@
     <string name="tg_connect_dialog_title">Подключение к Telegram</string>
     <string name="tg_connect_dialog_subtitle">Выберите протокол для передачи трафика Telegram:</string>
     <string name="tg_connect_mtproto_desc">Оптимизирован для текстовых сообщений, каналов и файлов. Использует пул WsPool и минимально расходует заряд аккумулятора.</string>
-    <string name="tg_connect_btn_open_tg">В Telegram</string>
+    <string name="tg_connect_btn_open_tg">Открыть Telegram</string>
     <string name="tg_connect_toast_mtproto_copied">MTProto ссылка скопирована!</string>
     <string name="tg_connect_socks5_desc">Туннелирует голосовые и видеозвонки через локальный TCP-релей :10888. Режим тестируется.</string>
     <string name="tg_connect_socks5_login_prefix">Логин: %1$s</string>
@@ -821,7 +821,7 @@
     <string name="ext_link_tg_desc">Ссылка ведет на публичный канал в мессенджере Telegram с анонсами, важными новостями и оперативной поддержкой.</string>
     <string name="ext_link_dalink_title">Поддержка автора (DaLink)</string>
     <string name="ext_link_dalink_cat">ДОБРОВОЛЬНЫЕ ЧАЕВЫЕ</string>
-    <string name="ext_link_dalink_desc">Приложение Mirrly TG Proxy абсолютно бесплатное! Ссылка ведет на платформу DaLink (СБП, банковские карты) исключительно для добровольной благодарности и чаевых разработчику R1Xern за развитие проекта.</string>
+    <string name="ext_link_dalink_desc">Приложение KR4V3R TG Proxy абсолютно бесплатное! Ссылка ведет на платформу DaLink (СБП, банковские карты) исключительно для добровольной благодарности и чаевых разработчику R1Xern за развитие проекта.</string>
     <string name="ext_link_website_title">Внешний веб-сайт (%1$s)</string>
     <string name="ext_link_website_desc">Ссылка ведет на внешний веб-сайт (%1$s). При клике произойдет переход в вашем системном интернет-браузере.</string>
     <string name="ext_link_cf_cat">ПАНЕЛЬ CLOUDFLARE</string>
@@ -1382,7 +1382,7 @@
     <string name="cf_guide_step_pc_5_title">Сохранение и публикация</string>
     <string name="cf_guide_step_pc_5_desc">Вставьте скопированный код в редактор Cloudflare и в правом верхнем углу нажмите «Deploy» (или «Save and Deploy»).</string>
     <string name="cf_guide_step_pc_6_title">Копирование адреса и вставка в Mirrly</string>
-    <string name="cf_guide_step_pc_6_desc">Скопируйте полученный публичный адрес (например: my-tg-proxy.yourname.workers.dev) и добавьте его в Менеджере воркеров приложения Mirrly TG Proxy.</string>
+    <string name="cf_guide_step_pc_6_desc">Скопируйте полученный публичный адрес (например: my-tg-proxy.yourname.workers.dev) и добавьте его в Менеджере воркеров приложения KR4V3R TG Proxy.</string>
     <string name="cf_guide_step_ph_1_title">Откройте сайт Cloudflare на смартфоне</string>
     <string name="cf_guide_step_ph_1_desc">Перейдите на dash.cloudflare.com в браузере телефона и войдите в свой аккаунт.</string>
     <string name="cf_guide_step_ph_1_action">Перейти на Cloudflare</string>
@@ -1532,7 +1532,7 @@
 
 Скачать актуальную сборку Mirrly TG Proxy:
 %5$s</string>
-    <string name="wm_share_subject">Cloudflare Worker для Mirrly TG Proxy</string>
+    <string name="wm_share_subject">Cloudflare Worker для KR4V3R TG Proxy</string>
     <string name="wm_share_chooser_title">Поделиться воркером</string>
     <string name="wm_filter_all">Все</string>
     <string name="wm_filter_official">Офиц.</string>
@@ -1621,7 +1621,7 @@
     <string name="wm_scanner_hint">Наведите камеру на QR-код из консоли деплоя (.bat) или из приложения друга.</string>
     <string name="wm_btn_paste_address_link">Вставить адрес или ссылку из буфера</string>
     <string name="wm_import_links_title">Импорт узлов по ссылке</string>
-    <string name="wm_import_links_desc">Если вы переходите по ссылке с воркером, но она открывается в браузере, а не в приложении, разрешите Mirrly TG Proxy открывать поддерживаемые ссылки по умолчанию в настройках Android.</string>
+    <string name="wm_import_links_desc">Если вы переходите по ссылке с воркером, но она открывается в браузере, а не в приложении, разрешите KR4V3R TG Proxy открывать поддерживаемые ссылки по умолчанию в настройках Android.</string>
     <string name="wm_btn_open_link_settings">Открыть настройки ссылок</string>
     <string name="wm_qr_scanner_desc">QR-код и быстрый импорт воркера для друзей</string>
     <string name="wm_qr_scanner_sub">Считывание QR из батника (.bat) и приложения</string>
@@ -1657,7 +1657,7 @@
     <string name="wa_info_cf_limits_title">Лимиты Cloudflare Workers Free</string>
     <string name="wa_info_cf_limits_desc" formatted="false">КАК РАБОТАЕТ ТАРИФИКАЦИЯ:\n• На бесплатном тарифе Cloudflare Workers Free каждому аккаунту выделяется квота 100 000 запросов в сутки.\n• Сброс счетчика квоты происходит ежедневно в 00:00 по всемирному координированному времени (UTC).\n\nПОЧЕМУ WSS ЭКОНОМИТ ЗАПРОСЫ:\n• 1 WebSocket-подключение = ровно 1 запрос Cloudflare на этапе открытия туннеля (HTTP Upgrade: websocket).\n• После открытия туннеля весь обмен данными Telegram (сообщения, фото, видео гигабайтами, голосовые звонки) передается внутри открытого сокета и НЕ СОЗДАЕТ новых запросов.\n\nОРИЕНТИРЫ НАГРУЗКИ:\n• 1 активный пользователь расходует всего 200–800 запросов в сутки (менее 1% от квоты 100 000).\n• Даже группа из 10–20 человек на одном личном воркере использует не более 10–15% суточного лимита.</string>
     <string name="wa_info_zero_cost_title">Локальный подсчёт запросов (Zero Cost)</string>
-    <string name="wa_info_zero_cost_desc">КАК РАБОТАЕТ СЧЁТЧИК:\n• Аналитический модуль Mirrly TG Proxy считает запросы исключительно ЛОКАЛЬНО на вашем устройстве.\n• Фиксируются события открытия WSS-сессий ядром прокси и результаты локальных проверок доступности.\n\nПОЛНОЕ ОТСУТСТВИЕ СЕТЕВЫХ ЗАТРАТ:\n• Сам счётчик не делает никаких внешних запросов к API Cloudflare или сторонним серверам.\n• Статистика сохраняется в зашифрованном локальном кэше устройства и не потребляет интернет-трафик.</string>
+    <string name="wa_info_zero_cost_desc">КАК РАБОТАЕТ СЧЁТЧИК:\n• Аналитический модуль KR4V3R TG Proxy считает запросы исключительно ЛОКАЛЬНО на вашем устройстве.\n• Фиксируются события открытия WSS-сессий ядром прокси и результаты локальных проверок доступности.\n\nПОЛНОЕ ОТСУТСТВИЕ СЕТЕВЫХ ЗАТРАТ:\n• Сам счётчик не делает никаких внешних запросов к API Cloudflare или сторонним серверам.\n• Статистика сохраняется в зашифрованном локальном кэше устройства и не потребляет интернет-трафик.</string>
     <string name="wa_info_wss_traffic_title">WSS Туннелирование данных</string>
     <string name="wa_info_wss_traffic_desc">НАЗНАЧЕНИЕ:\n• Количество установленных защищенных WebSocket-сессий между прокси и воркером Cloudflare.\n\nОСОБЕННОСТИ РАБОТЫ:\n• Каждая WSS-сессия инкапсулирует трафик дата-центров Telegram (DC1–DC5) в защищенный TLS 1.3 поток.\n• При непрерывном общении сокет остается открытым часами, расходуя лишь 1 первоначальный запрос.</string>
     <string name="wa_info_probes_title">Служебные пробы доступности</string>
@@ -1856,7 +1856,7 @@
     <string name="nd_info_smart_insights_title">Рекомендации по сетевому подключению</string>
     <string name="nd_info_smart_insights_desc">КАК РАБОТАЕТ СИСТЕМА СОВЕТОВ:\n• Аналитический модуль оценивает текущие параметры задержки, джиттера, раздувания буферов и потерь пакетов, формируя контекстные советы по улучшению качества связи в реальном времени.\n\nОСНОВНЫЕ СЦЕНАРИИ:\n• Высокий джиттер мобильной сети: рекомендация переключиться на стабильный Wi-Fi для исключения прерываний в звонках.\n• Раздувание буфера (Bufferbloat): рекомендация разгрузить локальный роутер от фоновых скачиваний.\n• Магистральные задержки: предложение проверить узел Cloudflare Worker.</string>
     <string name="nd_info_hop_device_title">Устройство (Локальный прокси)</string>
-    <string name="nd_info_hop_device_desc">УЗЕЛ #1:\n• Приложение Mirrly TG Proxy запускает локальный прокси-сервер на порту 10808 (127.0.0.1).\n• Клиент Telegram перенаправляет весь свой трафик в этот сокет.</string>
+    <string name="nd_info_hop_device_desc">УЗЕЛ #1:\n• Приложение KR4V3R TG Proxy запускает локальный прокси-сервер на порту 10808 (127.0.0.1).\n• Клиент Telegram перенаправляет весь свой трафик в этот сокет.</string>
     <string name="nd_info_hop_isp_title">Провайдер связи и DPI</string>
     <string name="nd_info_hop_isp_desc">УЗЕЛ #3:\n• Сегмент оператора связи (МТС, Билайн, Мегафон, Ростелеком и др.).\n• Прокси использует маскировку WSS и защищенный SNI, предотвращая блокировку ТСПУ/DPI middlebox-системами.</string>
     <string name="nd_info_hop_tg_dc_title">Дата-центры Telegram</string>
@@ -2010,9 +2010,9 @@
     <string name="unit_plus_minus_ms_val">±%1$s мс</string>
 
     <!-- Task 05: Notifications, Service, Toasts & Background Tasks -->
-    <string name="notif_channel_proxy_name">Служба прокси Mirrly TG</string>
+    <string name="notif_channel_proxy_name">Служба прокси KR4V3R TG</string>
     <string name="notif_channel_proxy_desc">Отображает статус работы прокси и скорость трафика</string>
-    <string name="notif_channel_update_name">Обновления Mirrly TG Proxy</string>
+    <string name="notif_channel_update_name">Обновления KR4V3R TG Proxy</string>
     <string name="notif_channel_update_desc">Уведомления о доступных обновлениях приложения</string>
     <string name="notif_channel_timer_name">Таймер автоотключения Mirrly</string>
     <string name="notif_channel_timer_desc">Предупреждения об автоотключении прокси по таймеру сна</string>
@@ -2123,7 +2123,7 @@
     <string name="onboarding_lang_badge_active">АКТИВЕН</string>
     <string name="onboarding_step2_title">АРХИТЕКТУРА И НАЗНАЧЕНИЕ</string>
     <string name="onboarding_step2_relay_title">Локальный сетевой шлюз</string>
-    <string name="onboarding_step2_relay_desc">Mirrly TG Proxy туннелирует трафик Telegram через протоколы MTProto и SOCKS5 с маршрутизацией через сеть Cloudflare без создания системного VPN-интерфейса.</string>
+    <string name="onboarding_step2_relay_desc">KR4V3R TG Proxy туннелирует трафик Telegram через протоколы MTProto и SOCKS5 с маршрутизацией через сеть Cloudflare без создания системного VPN-интерфейса.</string>
     <string name="onboarding_feature_faketls_title">Fake-TLS &amp; SOCKS5</string>
     <string name="onboarding_feature_faketls_desc">Маскировка трафика под TLS для обхода DPI</string>
     <string name="onboarding_feature_warp_title">Cloudflare WARP &amp; AWG</string>
@@ -2133,7 +2133,7 @@
 
     <!-- Share App Strings -->
     <string name="share_app_text">Mirrly TG Proxy для Android — локальный MTProto и SOCKS5 прокси для Telegram без системного VPN.\nРепозиторий GitHub: https://github.com/MirrlyDev/Mirrly-TG-Proxy</string>
-    <string name="share_app_chooser_title">Поделиться ссылкой на Mirrly TG Proxy</string>
+    <string name="share_app_chooser_title">Поделиться ссылкой на KR4V3R TG Proxy</string>
 
     <!-- Telegram Channel Screen & Button Strings -->
     <string name="tg_channel_btn_title">Telegram канал — MirrlyDev</string>
@@ -2242,7 +2242,7 @@
     <string name="diagnostic_report_btn_share">Поделиться</string>
     <string name="diagnostic_report_btn_issue">Создать Issue на GitHub</string>
     <string name="diagnostic_report_toast_copied">Диагностический отчёт скопирован в буфер обмена</string>
-    <string name="diagnostic_report_share_subject">Mirrly TG Proxy — Диагностический отчёт</string>
+    <string name="diagnostic_report_share_subject">KR4V3R TG Proxy — Диагностический отчёт</string>
     <string name="settings_tile_diagnostic_report_title">Диагностический отчёт</string>
     <string name="settings_tile_diagnostic_report_desc">Формирование анонимизированного технического отчёта для разбора проблем и GitHub Issues</string>
     <string name="diag_btn_view_report">Диагностический отчёт</string>
